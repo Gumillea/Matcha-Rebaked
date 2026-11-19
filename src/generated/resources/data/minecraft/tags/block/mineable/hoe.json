@@ -1,6 +1,5 @@
 {
   "values": [
-    "matchaflavoured:obol_block",
-    "matchaflavoured:sack"
+    "#matchaflavoured:sacks"
   ]
 }

@@ -21,6 +21,13 @@
     "item": "matchaflavoured:shakudo_alloy"
   },
   "result": {
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:silk_touch": 1
+        }
+      }
+    },
     "count": 1,
     "id": "matchaflavoured:shakudo_hoe"
   },

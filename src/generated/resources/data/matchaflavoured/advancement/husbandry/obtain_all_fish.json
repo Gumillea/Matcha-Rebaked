@@ -1,0 +1,624 @@
+{
+  "parent": "minecraft:husbandry/fishy_business",
+  "criteria": {
+    "alaska_blackfish": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:alaska_blackfish"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "anchovy": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:anchovy"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "arapaima": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:arapaima"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "armoured_catfish": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:armoured_catfish"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "bass": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:bass"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "black_seabass": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:black_seabass"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "blue_marlin": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:blue_marlin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "bluegill": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:bluegill"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "bujurqui": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:bujurqui"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "carp": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:carp"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "catfish": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:catfish"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cod": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:cod"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crappie": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:crappie"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "echo_eel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:echo_eel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "european_eel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:european_eel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "flounder": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:flounder"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "flying_fish": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:flying_fish"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "freshwater_pufferfish": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:freshwater_pufferfish"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "gar": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:gar"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "guppy": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:guppy"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "gurnard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:gurnard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "herring": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:herring"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "humpback_whitefish": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:humpback_whitefish"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "lamprey": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:lamprey"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "mahi_mahi": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:mahi_mahi"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "mediterranean_killifish": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:mediterranean_killifish"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "monkfish": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:monkfish"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "muskellunge": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:muskellunge"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "northern_pike": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:northern_pike"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "oarfish": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:oarfish"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "opah": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:opah"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "painted_moray": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:painted_moray"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "piranha": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:piranha"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pufferfish": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:pufferfish"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "rainbow_wrasse": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:rainbow_wrasse"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "salmon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:salmon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "shad": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:shad"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "siberian_sturgeon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:siberian_sturgeon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "skate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:skate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "spoonhead_sculpin": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:spoonhead_sculpin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "striped_perch": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:striped_perch"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "sturgeon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:sturgeon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "tropical_fish": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:tropical_fish"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "tunisian_barb": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:tunisian_barb"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "walleye": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:walleye"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "wolffish": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:wolffish"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.matchaflavoured.husbandry.obtain_all_fish.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "components": {
+        "minecraft:custom_data": {
+          "matchaflavoured": "gay_fish"
+        }
+      },
+      "count": 1,
+      "id": "matchaflavoured:icon"
+    },
+    "title": {
+      "translate": "advancements.matchaflavoured.husbandry.obtain_all_fish.title"
+    }
+  },
+  "requirements": [
+    [
+      "salmon"
+    ],
+    [
+      "cod"
+    ],
+    [
+      "tropical_fish"
+    ],
+    [
+      "pufferfish"
+    ],
+    [
+      "humpback_whitefish"
+    ],
+    [
+      "alaska_blackfish"
+    ],
+    [
+      "spoonhead_sculpin"
+    ],
+    [
+      "northern_pike"
+    ],
+    [
+      "siberian_sturgeon"
+    ],
+    [
+      "striped_perch"
+    ],
+    [
+      "crappie"
+    ],
+    [
+      "walleye"
+    ],
+    [
+      "gar"
+    ],
+    [
+      "muskellunge"
+    ],
+    [
+      "bluegill"
+    ],
+    [
+      "carp"
+    ],
+    [
+      "catfish"
+    ],
+    [
+      "bass"
+    ],
+    [
+      "mediterranean_killifish"
+    ],
+    [
+      "freshwater_pufferfish"
+    ],
+    [
+      "lamprey"
+    ],
+    [
+      "tunisian_barb"
+    ],
+    [
+      "european_eel"
+    ],
+    [
+      "guppy"
+    ],
+    [
+      "bujurqui"
+    ],
+    [
+      "piranha"
+    ],
+    [
+      "armoured_catfish"
+    ],
+    [
+      "arapaima"
+    ],
+    [
+      "herring"
+    ],
+    [
+      "wolffish"
+    ],
+    [
+      "skate"
+    ],
+    [
+      "black_seabass"
+    ],
+    [
+      "monkfish"
+    ],
+    [
+      "opah"
+    ],
+    [
+      "anchovy"
+    ],
+    [
+      "shad"
+    ],
+    [
+      "flying_fish"
+    ],
+    [
+      "sturgeon"
+    ],
+    [
+      "blue_marlin"
+    ],
+    [
+      "rainbow_wrasse"
+    ],
+    [
+      "gurnard"
+    ],
+    [
+      "flounder"
+    ],
+    [
+      "mahi_mahi"
+    ],
+    [
+      "painted_moray"
+    ],
+    [
+      "oarfish"
+    ],
+    [
+      "echo_eel"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

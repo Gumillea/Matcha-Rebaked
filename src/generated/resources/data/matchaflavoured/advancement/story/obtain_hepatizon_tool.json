@@ -1,0 +1,121 @@
+{
+  "parent": "matchaflavoured:story/obtain_smithing_table",
+  "criteria": {
+    "hepatizon_axe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:hepatizon_axe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "hepatizon_boots": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:hepatizon_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "hepatizon_chestplate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:hepatizon_chestplate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "hepatizon_helmet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:hepatizon_helmet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "hepatizon_hoe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:hepatizon_hoe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "hepatizon_leggings": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:hepatizon_leggings"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "hepatizon_pickaxe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:hepatizon_pickaxe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "hepatizon_shovel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:hepatizon_shovel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "hepatizon_sword": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:hepatizon_sword"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.matchaflavoured.story.obtain_hepatizon_tool.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "matchaflavoured:hepatizon_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.matchaflavoured.story.obtain_hepatizon_tool.title"
+    }
+  },
+  "requirements": [
+    [
+      "hepatizon_sword",
+      "hepatizon_pickaxe",
+      "hepatizon_axe",
+      "hepatizon_shovel",
+      "hepatizon_hoe",
+      "hepatizon_helmet",
+      "hepatizon_chestplate",
+      "hepatizon_leggings",
+      "hepatizon_boots"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

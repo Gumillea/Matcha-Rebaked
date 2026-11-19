@@ -13,6 +13,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.*;
@@ -37,10 +38,29 @@ public class MFBlocks {
     public static final DeferredHolder<Block, Block> OBOL_BLOCK = HELPER.reg("obol_block", () -> new Block(Properties.OBOL_BLOCK), new RegConditions(OBOL));
 
     public static final DeferredHolder<Block, Block> WARDING_STONE = HELPER.reg("warding_stone", () -> new WardingStoneBlock(Properties.OBOL_BLOCK), new RegConditions(NAZAR));
+    public static final DeferredHolder<Block, Block> COPPER_EYE = HELPER.reg("copper_eye", () -> new CopperEyeBlock(Properties.OBOL_BLOCK), new RegConditions(NAZAR));
     public static final DeferredHolder<Block, Block> PHOSPHOR_TORCH = HELPER.regTorch("phosphor", () -> new PhosphorTorchBlock(Properties.TORCH), () -> new PhosphorWallTorchBlock(Properties.TORCH));
 
     public static final DeferredHolder<Block, Block> BEACON_KINDLING = HELPER.reg("beacon_kindling", () -> new BeaconCampfireBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).lightLevel((state) -> 15).noOcclusion()), new Item.Properties().stacksTo(1));
+
     public static final DeferredHolder<Block, Block> SACK = HELPER.regShulkerBoxLikeBlock("sack", () -> new SackBlock(null, Properties.SACK), new Item.Properties().stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+    public static final DeferredHolder<Block, Block> WHITE_SACK = HELPER.regShulkerBoxLikeBlock("white_sack", () -> new SackBlock(DyeColor.WHITE, Properties.SACK), new Item.Properties().stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+    public static final DeferredHolder<Block, Block> BLACK_SACK = HELPER.regShulkerBoxLikeBlock("black_sack", () -> new SackBlock(DyeColor.BLACK, Properties.SACK), new Item.Properties().stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+    public static final DeferredHolder<Block, Block> GRAY_SACK = HELPER.regShulkerBoxLikeBlock("gray_sack", () -> new SackBlock(DyeColor.GRAY, Properties.SACK), new Item.Properties().stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+    public static final DeferredHolder<Block, Block> LIGHT_GRAY_SACK = HELPER.regShulkerBoxLikeBlock("light_gray_sack", () -> new SackBlock(DyeColor.LIGHT_GRAY, Properties.SACK), new Item.Properties().stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+    public static final DeferredHolder<Block, Block> PINK_SACK = HELPER.regShulkerBoxLikeBlock("pink_sack", () -> new SackBlock(DyeColor.PINK, Properties.SACK), new Item.Properties().stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+    public static final DeferredHolder<Block, Block> RED_SACK = HELPER.regShulkerBoxLikeBlock("red_sack", () -> new SackBlock(DyeColor.RED, Properties.SACK), new Item.Properties().stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+    public static final DeferredHolder<Block, Block> ORANGE_SACK = HELPER.regShulkerBoxLikeBlock("orange_sack", () -> new SackBlock(DyeColor.ORANGE, Properties.SACK), new Item.Properties().stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+    public static final DeferredHolder<Block, Block> MAGENTA_SACK = HELPER.regShulkerBoxLikeBlock("magenta_sack", () -> new SackBlock(DyeColor.MAGENTA, Properties.SACK), new Item.Properties().stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+    public static final DeferredHolder<Block, Block> LIGHT_BLUE_SACK = HELPER.regShulkerBoxLikeBlock("light_blue_sack", () -> new SackBlock(DyeColor.LIGHT_BLUE, Properties.SACK), new Item.Properties().stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+    public static final DeferredHolder<Block, Block> YELLOW_SACK = HELPER.regShulkerBoxLikeBlock("yellow_sack", () -> new SackBlock(DyeColor.YELLOW, Properties.SACK), new Item.Properties().stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+    public static final DeferredHolder<Block, Block> LIME_SACK = HELPER.regShulkerBoxLikeBlock("lime_sack", () -> new SackBlock(DyeColor.LIME, Properties.SACK), new Item.Properties().stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+    public static final DeferredHolder<Block, Block> CYAN_SACK = HELPER.regShulkerBoxLikeBlock("cyan_sack", () -> new SackBlock(DyeColor.CYAN, Properties.SACK), new Item.Properties().stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+    public static final DeferredHolder<Block, Block> PURPLE_SACK = HELPER.regShulkerBoxLikeBlock("purple_sack", () -> new SackBlock(DyeColor.PURPLE, Properties.SACK), new Item.Properties().stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+    public static final DeferredHolder<Block, Block> BLUE_SACK = HELPER.regShulkerBoxLikeBlock("blue_sack", () -> new SackBlock(DyeColor.BLUE, Properties.SACK), new Item.Properties().stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+    public static final DeferredHolder<Block, Block> BROWN_SACK = HELPER.regShulkerBoxLikeBlock("brown_sack", () -> new SackBlock(DyeColor.BROWN, Properties.SACK), new Item.Properties().stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+    public static final DeferredHolder<Block, Block> GREEN_SACK = HELPER.regShulkerBoxLikeBlock("green_sack", () -> new SackBlock(DyeColor.GREEN, Properties.SACK), new Item.Properties().stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+
     public static final DeferredHolder<Block, Block> CLAY_FETISH_REJOICE = regFetish("clay_fetish_rejoice", "clear");
     public static final DeferredHolder<Block, Block> CLAY_FETISH_LAMENT = regFetish("clay_fetish_lament", "rain");
 

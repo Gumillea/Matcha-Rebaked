@@ -1,9 +1,16 @@
 {
   "values": [
+    "matchaflavoured:diamond_dolabra",
+    "matchaflavoured:hepatizon_dolabra",
+    "matchaflavoured:copper_dolabra",
+    "matchaflavoured:iron_dolabra",
+    "matchaflavoured:steel_dolabra",
     "matchaflavoured:shakudo_axe",
+    "matchaflavoured:shakudo_dolabra",
+    "matchaflavoured:hepatizon_axe",
+    "matchaflavoured:electrum_dolabra",
     "matchaflavoured:electrum_axe",
     "matchaflavoured:steel_axe",
-    "matchaflavoured:hepatizon_axe",
     "#c:dolabras"
   ]
 }

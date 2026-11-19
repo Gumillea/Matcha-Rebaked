@@ -1,0 +1,143 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "criteria": {
+    "baked_apple": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:baked_apple"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "baked_pumpkin": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:baked_pumpkin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "braised_brown_mushroom": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:braised_brown_mushroom"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "braised_red_mushroom": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:braised_red_mushroom"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "chocolate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:chocolate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "dired_kelp": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:dried_kelp"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "glow_berry_mash": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:glow_berry_mash"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "grilled_melon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:grilled_melon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "grilled_tomatoes": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:grilled_tomatoes"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "steamed_carrots": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:steamed_carrots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "sweet_berry_mash": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:sweet_berry_mash"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.matchaflavoured.husbandry.obtain_mf_food.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "matchaflavoured:grilled_melon"
+    },
+    "title": {
+      "translate": "advancements.matchaflavoured.husbandry.obtain_mf_food.title"
+    }
+  },
+  "requirements": [
+    [
+      "baked_apple",
+      "grilled_melon",
+      "baked_pumpkin",
+      "sweet_berry_mash",
+      "glow_berry_mash",
+      "steamed_carrots",
+      "grilled_tomatoes",
+      "braised_brown_mushroom",
+      "braised_red_mushroom",
+      "chocolate",
+      "dired_kelp"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,8 @@
+{
+  "comparator_output": 0,
+  "description": {
+    "translate": "jukebox_song.matchaflavoured.elegy_of_the_abbey"
+  },
+  "length_in_seconds": 215.0,
+  "sound_event": "matchaflavoured:record.elegy_of_the_abbey"
+}

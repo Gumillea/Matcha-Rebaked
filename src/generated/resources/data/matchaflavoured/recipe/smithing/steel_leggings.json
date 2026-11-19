@@ -21,6 +21,13 @@
     "item": "matchaflavoured:steel_alloy"
   },
   "result": {
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:blast_protection": 3
+        }
+      }
+    },
     "count": 1,
     "id": "matchaflavoured:steel_leggings"
   },

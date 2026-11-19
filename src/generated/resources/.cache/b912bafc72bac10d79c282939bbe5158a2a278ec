@@ -1,4 +1,4 @@
-// 1.21.1	2026-09-29T19:19:58.9303409	Tags for minecraft:worldgen/biome mod id matchaflavoured
+// 1.21.1	2026-11-14T20:16:51.5659045	Tags for minecraft:worldgen/biome mod id matchaflavoured
 7b045ad87c39f7247505663756224a6cbf6e5e2f data/matchaflavoured/tags/worldgen/biome/fishing/is_freshwater.json
 6cc605c58b58b258dfbb0c2d2428142eb1f52d67 data/matchaflavoured/tags/worldgen/biome/fishing/is_freshwater/arid.json
 5dfd898bdb0a67a270121e691365140e0e54dc78 data/matchaflavoured/tags/worldgen/biome/fishing/is_freshwater/cold.json
@@ -11,3 +11,4 @@
 6525dda69924a36f16797ed873bffc083e1f4de5 data/matchaflavoured/tags/worldgen/biome/fishing/is_saltwater/is_brackish_water.json
 416d6d7bdc0762a5ba8d3d0ab55ff2f80730967f data/matchaflavoured/tags/worldgen/biome/fishing/is_saltwater/temperate.json
 e2e1677b4fcae4afcf03328c1a9c235328d0c516 data/matchaflavoured/tags/worldgen/biome/fishing/is_saltwater/warm.json
+398126aba294ef9fbc1c80613cee6859857605fd data/matchaflavoured/tags/worldgen/biome/has_structure/abbey_overgrown.json

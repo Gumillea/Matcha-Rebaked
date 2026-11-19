@@ -1,0 +1,35 @@
+{
+  "parent": "matchaflavoured:adventure/obtain_obol",
+  "criteria": {
+    "beacon_kindling": {
+      "conditions": {
+        "location": [
+          {
+            "block": "matchaflavoured:beacon_kindling",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.matchaflavoured.adventure.place_beacon_kindling.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "matchaflavoured:beacon_kindling"
+    },
+    "title": {
+      "translate": "advancements.matchaflavoured.adventure.place_beacon_kindling.title"
+    }
+  },
+  "requirements": [
+    [
+      "beacon_kindling"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

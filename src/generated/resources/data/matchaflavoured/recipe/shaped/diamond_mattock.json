@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:diamond_mattock"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "minecraft:diamond"
+    },
+    "s": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "## ",
+    " s#",
+    " s "
+  ],
+  "result": {
+    "count": 1,
+    "id": "matchaflavoured:diamond_mattock"
+  }
+}

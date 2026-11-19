@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:generic_upgrade_smithing_template"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:shakudo_alloy"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:copper_dolabra"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:shakudo_dolabra"
+    }
+  ],
+  "type": "minecraft:smithing_transform",
+  "addition": [
+    {
+      "item": "matchaflavoured:copper_dolabra"
+    },
+    {
+      "item": "minecraft:stone_axe"
+    }
+  ],
+  "base": {
+    "item": "matchaflavoured:shakudo_alloy"
+  },
+  "result": {
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:silk_touch": 1
+        }
+      }
+    },
+    "count": 1,
+    "id": "matchaflavoured:shakudo_dolabra"
+  },
+  "template": {
+    "item": "matchaflavoured:generic_upgrade_smithing_template"
+  }
+}

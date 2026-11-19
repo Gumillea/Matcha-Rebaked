@@ -47,6 +47,7 @@ public class MatchaFlavoured {
         MFAttributes.HELPER.register(bus);
         MFTiers.HELPER.register(bus);
         MFSoundEvents.HELPER.register(bus);
+        MFRecipes.HELPER.register(bus);
 
         bus.addListener(this::commonSetup);
         bus.addListener(this::clientSetup);
@@ -86,6 +87,7 @@ public class MatchaFlavoured {
         generator.addProvider(server, new MFDataMapProvider(output, provider));
 
         generator.addProvider(server, new MFLootTableModifierProvider(output, provider));
+        generator.addProvider(server, new MFAdvancementProvider(output, provider, helper));
 
         boolean client = event.includeClient();
         generator.addProvider(client, new MFBlockStateProvider(output, helper));

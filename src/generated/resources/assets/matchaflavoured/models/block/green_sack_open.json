@@ -1,0 +1,9 @@
+{
+  "parent": "matchaflavoured:block/sack_open",
+  "textures": {
+    "bottom": "matchaflavoured:block/sack/green/bottom",
+    "particle": "matchaflavoured:block/sack/green/side_open",
+    "side": "matchaflavoured:block/sack/green/side_open",
+    "top": "matchaflavoured:block/sack/green/top_open"
+  }
+}

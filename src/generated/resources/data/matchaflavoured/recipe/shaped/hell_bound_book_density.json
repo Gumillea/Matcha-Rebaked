@@ -1,0 +1,68 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:hell_bound_book"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:steel_alloy"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:hell_bound_book"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": {
+      "type": "neoforge:components",
+      "components": {
+        "minecraft:attribute_modifiers": {
+          "modifiers": []
+        },
+        "minecraft:enchantments": {
+          "levels": {}
+        },
+        "minecraft:lore": [],
+        "minecraft:max_stack_size": 1,
+        "minecraft:rarity": "uncommon",
+        "minecraft:repair_cost": 0,
+        "minecraft:stored_enchantments": {
+          "levels": {
+            "minecraft:binding_curse": 1
+          }
+        }
+      },
+      "items": "matchaflavoured:hell_bound_book"
+    },
+    "i": {
+      "item": "minecraft:iron_block"
+    },
+    "s": {
+      "item": "matchaflavoured:steel_alloy"
+    }
+  },
+  "pattern": [
+    "isi",
+    "ibi",
+    "iii"
+  ],
+  "result": {
+    "components": {
+      "minecraft:custom_data": {
+        "matchaflavoured": "talos"
+      },
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "minecraft:density": 2,
+          "minecraft:knockback": 2,
+          "minecraft:punch": 2
+        }
+      }
+    },
+    "count": 1,
+    "id": "matchaflavoured:hell_bound_book"
+  }
+}

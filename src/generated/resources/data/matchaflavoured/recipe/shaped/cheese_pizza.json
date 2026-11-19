@@ -4,13 +4,6 @@
       "type": "neoforge:not",
       "value": {
         "type": "neoforge:tag_empty",
-        "tag": "c:dough"
-      }
-    },
-    {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
         "tag": "c:foods/cheese"
       }
     },
@@ -19,6 +12,13 @@
       "value": {
         "type": "neoforge:tag_empty",
         "tag": "c:crops/tomato"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:dough"
       }
     },
     {

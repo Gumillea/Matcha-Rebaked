@@ -1,0 +1,75 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:hell_bound_book"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:hell_bound_book"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_blue_ice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:blue_ice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_golden_apple": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:golden_apple"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_golden_hoe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:golden_hoe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_hell_bound_book": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:hell_bound_book"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "matchaflavoured:shaped/hell_bound_book_frost_walker"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_golden_apple",
+      "has_hell_bound_book",
+      "has_golden_hoe",
+      "has_blue_ice"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "matchaflavoured:shaped/hell_bound_book_frost_walker"
+    ]
+  }
+}

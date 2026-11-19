@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:generic_upgrade_smithing_template"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:hepatizon_alloy"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:copper_mattock"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:hepatizon_mattock"
+    }
+  ],
+  "type": "minecraft:smithing_transform",
+  "addition": [
+    {
+      "item": "matchaflavoured:copper_mattock"
+    },
+    {
+      "item": "minecraft:stone_hoe"
+    }
+  ],
+  "base": {
+    "item": "matchaflavoured:hepatizon_alloy"
+  },
+  "result": {
+    "count": 1,
+    "id": "matchaflavoured:hepatizon_mattock"
+  },
+  "template": {
+    "item": "matchaflavoured:generic_upgrade_smithing_template"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:generic_upgrade_smithing_template"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:shakudo_alloy"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:copper_mattock"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:shakudo_mattock"
+    }
+  ],
+  "type": "minecraft:smithing_transform",
+  "addition": [
+    {
+      "item": "matchaflavoured:copper_mattock"
+    },
+    {
+      "item": "minecraft:stone_hoe"
+    }
+  ],
+  "base": {
+    "item": "matchaflavoured:shakudo_alloy"
+  },
+  "result": {
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:silk_touch": 1
+        }
+      }
+    },
+    "count": 1,
+    "id": "matchaflavoured:shakudo_mattock"
+  },
+  "template": {
+    "item": "matchaflavoured:generic_upgrade_smithing_template"
+  }
+}

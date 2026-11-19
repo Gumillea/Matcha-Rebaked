@@ -1,8 +1,8 @@
 {
   "values": [
-    "matchaflavoured:hepatizon_shovel",
-    "matchaflavoured:steel_shovel",
     "matchaflavoured:shakudo_shovel",
+    "matchaflavoured:steel_shovel",
+    "matchaflavoured:hepatizon_shovel",
     "matchaflavoured:electrum_shovel",
     "#c:mottocks"
   ]

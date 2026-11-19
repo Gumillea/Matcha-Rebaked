@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:music_disc_malachite"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "minecraft:disc_fragment_5"
+    },
+    "f": {
+      "item": "minecraft:wet_sponge"
+    }
+  },
+  "pattern": [
+    "###",
+    "#f#",
+    "###"
+  ],
+  "result": {
+    "count": 1,
+    "id": "matchaflavoured:music_disc_malachite"
+  }
+}

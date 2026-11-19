@@ -2,7 +2,6 @@ package com.gumillea.matchaflavoured.common.block;
 
 import com.gumillea.inlandport.core.util.utils.IPUtil;
 import com.gumillea.matchaflavoured.common.block.entity.SackBlockEntity;
-import com.gumillea.matchaflavoured.core.reg.MFBlocks;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.ChatFormatting;
@@ -36,8 +35,14 @@ import net.minecraft.world.phys.BlockHitResult;
 import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+import java.util.function.Supplier;
+
+import static com.gumillea.matchaflavoured.core.reg.MFBlocks.*;
 
 public class SackBlock extends BaseEntityBlock {
+    public static final Supplier<List<Block>> LIST = () -> List.of(SACK.get(), WHITE_SACK.get(), LIGHT_GRAY_SACK.get(), GRAY_SACK.get(), BLACK_SACK.get(), BROWN_SACK.get(), RED_SACK.get(), ORANGE_SACK.get(), YELLOW_SACK.get(), LIME_SACK.get(), GREEN_SACK.get(), CYAN_SACK.get(), LIGHT_BLUE_SACK.get(), BLUE_SACK.get(), PURPLE_SACK.get(), MAGENTA_SACK.get(), PINK_SACK.get());
+    public static final Supplier<Set<Block>> SET = () -> Set.copyOf(LIST.get());
     public static final MapCodec<SackBlock> CODEC = RecordCodecBuilder.mapCodec((p_308835_) -> p_308835_.group(DyeColor.CODEC.optionalFieldOf("color").forGetter((p_304373_) -> Optional.ofNullable(p_304373_.color)), propertiesCodec()).apply(p_308835_, (p_304374_, p_304375_) -> new SackBlock(p_304374_.orElse(null), p_304375_)));
     private static final Component UNKNOWN_CONTENTS = Component.translatable("container.shulkerBox.unknownContents");
     public static final ResourceLocation CONTENTS = IPUtil.mcLoc("contents");
@@ -93,10 +98,8 @@ public class SackBlock extends BaseEntityBlock {
                 for(int i = 0; i < sack.getContainerSize(); ++i) {
                     p_56219_.accept(sack.getItem(i));
                 }
-
             });
         }
-
         return super.getDrops(state, builder);
     }
 
@@ -154,26 +157,26 @@ public class SackBlock extends BaseEntityBlock {
 
     public static Block getBlockByColor(@Nullable DyeColor color) {
         if (color == null) {
-            return MFBlocks.SACK.get();
+            return SACK.get();
         } else {
             Block block;
             switch (color) {
-                case WHITE -> block = Blocks.WHITE_SHULKER_BOX;
-                case ORANGE -> block = Blocks.ORANGE_SHULKER_BOX;
-                case MAGENTA -> block = Blocks.MAGENTA_SHULKER_BOX;
-                case LIGHT_BLUE -> block = Blocks.LIGHT_BLUE_SHULKER_BOX;
-                case YELLOW -> block = Blocks.YELLOW_SHULKER_BOX;
-                case LIME -> block = Blocks.LIME_SHULKER_BOX;
-                case PINK -> block = Blocks.PINK_SHULKER_BOX;
-                case GRAY -> block = Blocks.GRAY_SHULKER_BOX;
-                case LIGHT_GRAY -> block = Blocks.LIGHT_GRAY_SHULKER_BOX;
-                case CYAN -> block = Blocks.CYAN_SHULKER_BOX;
-                case BLUE -> block = Blocks.BLUE_SHULKER_BOX;
-                case BROWN -> block = Blocks.BROWN_SHULKER_BOX;
-                case GREEN -> block = Blocks.GREEN_SHULKER_BOX;
-                case RED -> block = Blocks.RED_SHULKER_BOX;
-                case BLACK -> block = Blocks.BLACK_SHULKER_BOX;
-                case PURPLE -> block = Blocks.PURPLE_SHULKER_BOX;
+                case WHITE -> block = WHITE_SACK.get();
+                case ORANGE -> block = ORANGE_SACK.get();
+                case MAGENTA -> block = MAGENTA_SACK.get();
+                case LIGHT_BLUE -> block = LIGHT_BLUE_SACK.get();
+                case YELLOW -> block = YELLOW_SACK.get();
+                case LIME -> block = LIME_SACK.get();
+                case PINK -> block = PINK_SACK.get();
+                case GRAY -> block = GRAY_SACK.get();
+                case LIGHT_GRAY -> block = LIGHT_GRAY_SACK.get();
+                case CYAN -> block = CYAN_SACK.get();
+                case BLUE -> block = BLUE_SACK.get();
+                case BROWN -> block = BROWN_SACK.get();
+                case GREEN -> block = GREEN_SACK.get();
+                case RED -> block = RED_SACK.get();
+                case BLACK -> block = BLACK_SACK.get();
+                case PURPLE -> block = PURPLE_SACK.get();
                 default -> throw new MatchException(null, null);
             }
 

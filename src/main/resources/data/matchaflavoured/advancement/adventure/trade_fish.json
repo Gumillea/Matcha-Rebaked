@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:adventure/trade",
+  "criteria": {
+    "traded": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "nbt": "{VillagerData:{profession:\"minecraft:fisherman\"}}"
+        },
+        "item": {
+          "items": "matchaflavoured:obol"
+        }
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.matchaflavoured.adventure.trade_fish.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "matchaflavoured:carp"
+    },
+    "title": {
+      "translate": "advancements.matchaflavoured.adventure.trade_fish.title"
+    },
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "traded"
+    ]
+  ]
+}

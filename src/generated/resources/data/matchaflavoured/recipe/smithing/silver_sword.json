@@ -28,6 +28,13 @@
     "tag": "c:ingots/silver"
   },
   "result": {
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:smite": 2
+        }
+      }
+    },
     "count": 1,
     "id": "matchaflavoured:silver_sword"
   },

@@ -1,0 +1,121 @@
+{
+  "parent": "matchaflavoured:story/obtain_smithing_table",
+  "criteria": {
+    "steel_axe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:steel_axe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "steel_boots": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:steel_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "steel_chestplate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:steel_chestplate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "steel_helmet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:steel_helmet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "steel_hoe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:steel_hoe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "steel_leggings": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:steel_leggings"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "steel_pickaxe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:steel_pickaxe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "steel_shovel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:steel_shovel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "steel_sword": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:steel_sword"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.matchaflavoured.story.obtain_steel_tool.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "matchaflavoured:steel_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.matchaflavoured.story.obtain_steel_tool.title"
+    }
+  },
+  "requirements": [
+    [
+      "steel_sword",
+      "steel_pickaxe",
+      "steel_axe",
+      "steel_shovel",
+      "steel_hoe",
+      "steel_helmet",
+      "steel_chestplate",
+      "steel_leggings",
+      "steel_boots"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

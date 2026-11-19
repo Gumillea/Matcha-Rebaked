@@ -1,0 +1,118 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "matchaflavoured:fishes/three_stars"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "matchaflavoured:fishes/two_stars"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "matchaflavoured:fishes/one_star"
+      }
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:hell_bound_book"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:hell_bound_book"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_azure_bluet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:azure_bluet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_fishes/one_star": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#matchaflavoured:fishes/one_star"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_fishes/three_stars": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#matchaflavoured:fishes/three_stars"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_fishes/two_stars": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#matchaflavoured:fishes/two_stars"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_hell_bound_book": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:hell_bound_book"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_nautilus_shell": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:nautilus_shell"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "matchaflavoured:shaped/hell_bound_book_loyalty"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_nautilus_shell",
+      "has_hell_bound_book",
+      "has_azure_bluet",
+      "has_fishes/three_stars",
+      "has_fishes/two_stars",
+      "has_fishes/one_star"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "matchaflavoured:shaped/hell_bound_book_loyalty"
+    ]
+  }
+}

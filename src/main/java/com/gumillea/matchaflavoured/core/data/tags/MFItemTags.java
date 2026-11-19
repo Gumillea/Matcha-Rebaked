@@ -8,6 +8,11 @@ import static com.gumillea.inlandport.core.util.utils.CompatUtil.itemTag;
 
 
 public class MFItemTags {
+    public static final TagKey<Item> ONE_STAR_FISHES =  itemTag(MatchaFlavoured.MODID,"fishes/one_star");
+    public static final TagKey<Item> TWO_STARS_FISHES =  itemTag(MatchaFlavoured.MODID,"fishes/two_stars");
+    public static final TagKey<Item> THREE_STARS_FISHES =  itemTag(MatchaFlavoured.MODID,"fishes/three_stars");
+    public static final TagKey<Item> FOUR_STARS_FISHES =  itemTag(MatchaFlavoured.MODID,"fishes/four_stars");
+
     public static final TagKey<Item> SMELTING_WHITELIST =  itemTag(MatchaFlavoured.MODID,"can_crafted_by_mud_klin");
     public static final TagKey<Item> BLASTING_WHITELIST =  itemTag(MatchaFlavoured.MODID,"can_crafted_by_blast_furnace");
     public static final TagKey<Item> FLOUR =  itemTag("flour");
@@ -24,6 +29,8 @@ public class MFItemTags {
 
     public static final TagKey<Item> DOLABRAS = itemTag("dolabras");
     public static final TagKey<Item> MATTOCKS = itemTag("mottocks");
+
+    public static final TagKey<Item> SACKS = itemTag("sacks");
 
     public static TagKey<Item> curiosTag(String name) {
         return itemTag("curios", name);

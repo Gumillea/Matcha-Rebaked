@@ -1,0 +1,65 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:hell_bound_book"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:hell_bound_book"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": {
+      "type": "neoforge:components",
+      "components": {
+        "minecraft:attribute_modifiers": {
+          "modifiers": []
+        },
+        "minecraft:enchantments": {
+          "levels": {}
+        },
+        "minecraft:lore": [],
+        "minecraft:max_stack_size": 1,
+        "minecraft:rarity": "uncommon",
+        "minecraft:repair_cost": 0,
+        "minecraft:stored_enchantments": {
+          "levels": {
+            "minecraft:binding_curse": 1
+          }
+        }
+      },
+      "items": "matchaflavoured:hell_bound_book"
+    },
+    "e": {
+      "item": "minecraft:golden_apple"
+    },
+    "f": {
+      "item": "minecraft:blue_ice"
+    },
+    "h": {
+      "item": "minecraft:golden_hoe"
+    }
+  },
+  "pattern": [
+    "ehe",
+    "fbf",
+    "efe"
+  ],
+  "result": {
+    "components": {
+      "minecraft:custom_data": {
+        "matchaflavoured": "demeter"
+      },
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "minecraft:frost_walker": 2
+        }
+      }
+    },
+    "count": 1,
+    "id": "matchaflavoured:hell_bound_book"
+  }
+}

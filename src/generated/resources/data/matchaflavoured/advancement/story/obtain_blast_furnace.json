@@ -1,0 +1,47 @@
+{
+  "parent": "matchaflavoured:story/obtain_smooth_stone",
+  "criteria": {
+    "blast_furnace": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "minecraft:attribute_modifiers": {
+                "modifiers": []
+              },
+              "minecraft:container": [],
+              "minecraft:enchantments": {
+                "levels": {}
+              },
+              "minecraft:lore": [],
+              "minecraft:max_stack_size": 64,
+              "minecraft:rarity": "common",
+              "minecraft:repair_cost": 0
+            },
+            "items": "minecraft:blast_furnace"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.matchaflavoured.story.obtain_blast_furnace.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:blast_furnace"
+    },
+    "title": {
+      "translate": "advancements.matchaflavoured.story.obtain_blast_furnace.title"
+    }
+  },
+  "requirements": [
+    [
+      "blast_furnace"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

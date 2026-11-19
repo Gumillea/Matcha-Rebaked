@@ -1,0 +1,96 @@
+{
+	"name": "matchaflavoured:abbey/default/dungeon_rooms",
+	"fallback": "minecraft:empty",
+	"elements": [
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"location": "matchaflavoured:abbey/default/rooms/waterfall",
+				"processors": "matchaflavoured:abbey_dungeon"
+			}
+		},
+		{
+			"weight": 3,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"location": "matchaflavoured:abbey/default/rooms/quad_spawn_walkways",
+				"processors": "matchaflavoured:abbey_dungeon"
+			}
+		},
+		{
+			"weight": 3,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"location": "matchaflavoured:abbey/default/rooms/spider_triple_walkway",
+				"processors": "matchaflavoured:abbey_dungeon"
+			}
+		},
+		{
+			"weight": 3,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"location": "matchaflavoured:abbey/default/rooms/drawbridge",
+				"processors": "matchaflavoured:abbey_dungeon"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"location": "matchaflavoured:abbey/default/rooms/hallway_pitfall",
+				"processors": "matchaflavoured:abbey_dungeon"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"location": "matchaflavoured:abbey/default/rooms/lantern_drop",
+				"processors": "matchaflavoured:abbey_dungeon"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"location": "matchaflavoured:abbey/default/rooms/decision_puzzle",
+				"processors": "matchaflavoured:abbey_dungeon"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"location": "matchaflavoured:abbey/default/rooms/bath",
+				"processors": "matchaflavoured:abbey_dungeon"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"location": "matchaflavoured:abbey/default/rooms/jump_puzzle",
+				"processors": "matchaflavoured:abbey_dungeon"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"location": "matchaflavoured:abbey/default/rooms/water_and_lava",
+				"processors": "matchaflavoured:abbey_dungeon"
+			}
+		}
+	]
+}

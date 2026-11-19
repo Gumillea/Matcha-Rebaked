@@ -55,9 +55,9 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_campfire",
       "has_obol",
-      "has_straw_bale"
+      "has_straw_bale",
+      "has_campfire"
     ]
   ],
   "rewards": {

@@ -9,13 +9,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.ShulkerBoxMenu;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
@@ -28,8 +26,6 @@ import javax.annotation.Nullable;
 import java.util.stream.IntStream;
 
 public class SackBlockEntity extends RandomizableContainerBlockEntity implements WorldlyContainer {
-    public static final int COLUMNS = 9;
-    public static final int ROWS = 3;
     public static final int CONTAINER_SIZE = 27;
     private static final int[] SLOTS = IntStream.range(0, CONTAINER_SIZE).toArray();
     private NonNullList<ItemStack> itemStacks;
@@ -37,10 +33,10 @@ public class SackBlockEntity extends RandomizableContainerBlockEntity implements
     private final DyeColor color;
     private final ContainerOpenersCounter openersCounter;
 
-    public SackBlockEntity(@Nullable DyeColor p_155666_, BlockPos p_155667_, BlockState p_155668_) {
+    public SackBlockEntity(@Nullable DyeColor color, BlockPos p_155667_, BlockState p_155668_) {
         super(MFBlockEntityTypes.SACK.get(), p_155667_, p_155668_);
         this.itemStacks = NonNullList.withSize(CONTAINER_SIZE, ItemStack.EMPTY);
-        this.color = p_155666_;
+        this.color = color;
         this.openersCounter = new ContainerOpenersCounter() {
             protected void onOpen(Level p_155062_, BlockPos pos, BlockState p_155064_) {
                 SackBlockEntity.this.playSound(SoundEvents.BUNDLE_INSERT, pos);
@@ -55,13 +51,8 @@ public class SackBlockEntity extends RandomizableContainerBlockEntity implements
             protected void openerCountChanged(Level p_155066_, BlockPos p_155067_, BlockState p_155068_, int p_155069_, int p_155070_) {
             }
 
-            protected boolean isOwnContainer(Player p_155060_) {
-                if (p_155060_.containerMenu instanceof ChestMenu) {
-                    Container container = ((ChestMenu)p_155060_.containerMenu).getContainer();
-                    return container == SackBlockEntity.this;
-                } else {
-                    return false;
-                }
+            protected boolean isOwnContainer(Player player) {
+                return player.containerMenu instanceof ShulkerBoxMenu;
             }
         };
     }
@@ -85,12 +76,7 @@ public class SackBlockEntity extends RandomizableContainerBlockEntity implements
             }
 
             protected boolean isOwnContainer(Player player) {
-                if (player.containerMenu instanceof ChestMenu) {
-                    Container container = ((ChestMenu)player.containerMenu).getContainer();
-                    return container == SackBlockEntity.this;
-                } else {
-                    return false;
-                }
+                return player.containerMenu instanceof ShulkerBoxMenu;
             }
         };
     }

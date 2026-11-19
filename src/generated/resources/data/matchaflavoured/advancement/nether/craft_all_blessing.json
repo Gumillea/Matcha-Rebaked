@@ -1,0 +1,212 @@
+{
+  "parent": "matchaflavoured:nether/craft_blessing",
+  "criteria": {
+    "aqua_affinity": {
+      "conditions": {
+        "recipe_id": "matchaflavoured:shaped/hell_bound_book_aqua_affinity"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "bane_of_arthropods": {
+      "conditions": {
+        "recipe_id": "matchaflavoured:shaped/hell_bound_book_bane_of_arthropods"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "breach": {
+      "conditions": {
+        "recipe_id": "matchaflavoured:shaped/hell_bound_book_breach"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "channeling": {
+      "conditions": {
+        "recipe_id": "matchaflavoured:shaped/hell_bound_book_channeling"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "density": {
+      "conditions": {
+        "recipe_id": "matchaflavoured:shaped/hell_bound_book_density"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "efficiency": {
+      "conditions": {
+        "recipe_id": "matchaflavoured:shaped/hell_bound_book_efficiency"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "feather_falling": {
+      "conditions": {
+        "recipe_id": "matchaflavoured:shaped/hell_bound_book_feather_falling"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "fire_aspect": {
+      "conditions": {
+        "recipe_id": "matchaflavoured:shaped/hell_bound_book_fire_aspect"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "fortune": {
+      "conditions": {
+        "recipe_id": "matchaflavoured:shaped/hell_bound_book_fortune"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "frost_walker": {
+      "conditions": {
+        "recipe_id": "matchaflavoured:shaped/hell_bound_book_frost_walker"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "impaling": {
+      "conditions": {
+        "recipe_id": "matchaflavoured:shaped/hell_bound_book_impaling"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "infinity": {
+      "conditions": {
+        "recipe_id": "matchaflavoured:shaped/hell_bound_book_infinity"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "loyalty": {
+      "conditions": {
+        "recipe_id": "matchaflavoured:shaped/hell_bound_book_loyalty"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "mending": {
+      "conditions": {
+        "recipe_id": "matchaflavoured:shaped/hell_bound_book_mending"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "multishot": {
+      "conditions": {
+        "recipe_id": "matchaflavoured:shaped/hell_bound_book_multishot"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "silk_touch": {
+      "conditions": {
+        "recipe_id": "matchaflavoured:shaped/hell_bound_book_silk_touch"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "smite": {
+      "conditions": {
+        "recipe_id": "matchaflavoured:shaped/hell_bound_book_smite"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "soul_speed": {
+      "conditions": {
+        "recipe_id": "matchaflavoured:shaped/hell_bound_book_soul_speed"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "unbreaking": {
+      "conditions": {
+        "recipe_id": "matchaflavoured:shaped/hell_bound_book_unbreaking"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "wind_burst": {
+      "conditions": {
+        "recipe_id": "matchaflavoured:shaped/hell_bound_book_wind_burst"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.matchaflavoured.nether.craft_all_blessing.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "components": {
+        "minecraft:custom_data": {
+          "matchaflavoured": "god_king"
+        },
+        "minecraft:stored_enchantments": {
+          "levels": {
+            "minecraft:channeling": 1,
+            "minecraft:smite": 3
+          }
+        }
+      },
+      "count": 1,
+      "id": "matchaflavoured:hell_bound_book"
+    },
+    "title": {
+      "translate": "advancements.matchaflavoured.nether.craft_all_blessing.title"
+    }
+  },
+  "requirements": [
+    [
+      "aqua_affinity"
+    ],
+    [
+      "bane_of_arthropods"
+    ],
+    [
+      "breach"
+    ],
+    [
+      "channeling"
+    ],
+    [
+      "density"
+    ],
+    [
+      "efficiency"
+    ],
+    [
+      "feather_falling"
+    ],
+    [
+      "fire_aspect"
+    ],
+    [
+      "fortune"
+    ],
+    [
+      "frost_walker"
+    ],
+    [
+      "impaling"
+    ],
+    [
+      "infinity"
+    ],
+    [
+      "loyalty"
+    ],
+    [
+      "mending"
+    ],
+    [
+      "multishot"
+    ],
+    [
+      "silk_touch"
+    ],
+    [
+      "smite"
+    ],
+    [
+      "soul_speed"
+    ],
+    [
+      "unbreaking"
+    ],
+    [
+      "wind_burst"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

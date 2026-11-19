@@ -4,13 +4,6 @@
       "type": "neoforge:not",
       "value": {
         "type": "neoforge:tag_empty",
-        "tag": "c:foods/cooked_meat"
-      }
-    },
-    {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
         "tag": "c:dough"
       }
     },
@@ -26,6 +19,13 @@
       "value": {
         "type": "neoforge:tag_empty",
         "tag": "c:foods/cheese"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:foods/cooked_meat"
       }
     },
     {

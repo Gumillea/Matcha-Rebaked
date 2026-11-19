@@ -1,0 +1,122 @@
+{
+  "parent": "matchaflavoured:story/obtain_smithing_table",
+  "criteria": {
+    "electrum_axe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:electrum_axe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "electrum_boots": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:electrum_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "electrum_chestplate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:electrum_chestplate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "electrum_helmet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:electrum_helmet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "electrum_hoe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:electrum_hoe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "electrum_leggings": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:electrum_leggings"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "electrum_pickaxe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:electrum_pickaxe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "electrum_shovel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:electrum_shovel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "electrum_sword": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:electrum_sword"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.matchaflavoured.story.obtain_electrum_tool.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "matchaflavoured:electrum_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.matchaflavoured.story.obtain_electrum_tool.title"
+    }
+  },
+  "requirements": [
+    [
+      "electrum_sword",
+      "electrum_pickaxe",
+      "electrum_axe",
+      "electrum_shovel",
+      "electrum_hoe",
+      "electrum_helmet",
+      "electrum_chestplate",
+      "electrum_leggings",
+      "electrum_boots"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

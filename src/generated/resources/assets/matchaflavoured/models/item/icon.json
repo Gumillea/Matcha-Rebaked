@@ -1,0 +1,44 @@
+{
+  "parent": "matchaflavoured:item/icon",
+  "overrides": [
+    {
+      "model": "matchaflavoured:item/icon/_default",
+      "predicate": {
+        "matchaflavoured:style": 0.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/icon_heart",
+      "predicate": {
+        "matchaflavoured:style": 1.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/icon_gay_fish",
+      "predicate": {
+        "matchaflavoured:style": 2.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/icon_pickle_everything",
+      "predicate": {
+        "matchaflavoured:style": 3.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/icon_secret_ingredient",
+      "predicate": {
+        "matchaflavoured:style": 4.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/icon_secret_meal",
+      "predicate": {
+        "matchaflavoured:style": 5.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "matchaflavoured:item/icon/matcha"
+  }
+}

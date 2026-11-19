@@ -1,0 +1,15 @@
+{
+	"name": "matchaflavoured:abbey/default/entrance_rooms",
+	"fallback": "minecraft:empty",
+	"elements": [
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"location": "matchaflavoured:abbey/default/entrances/tutorial",
+				"processors": "matchaflavoured:abbey_dungeon"
+			}
+		}
+	]
+}

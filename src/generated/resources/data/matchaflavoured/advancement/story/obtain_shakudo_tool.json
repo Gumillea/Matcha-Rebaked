@@ -1,0 +1,121 @@
+{
+  "parent": "matchaflavoured:story/obtain_smithing_table",
+  "criteria": {
+    "shakudo_axe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:shakudo_axe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "shakudo_boots": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:shakudo_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "shakudo_chestplate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:shakudo_chestplate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "shakudo_helmet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:shakudo_helmet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "shakudo_hoe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:shakudo_hoe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "shakudo_leggings": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:shakudo_leggings"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "shakudo_pickaxe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:shakudo_pickaxe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "shakudo_shovel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:shakudo_shovel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "shakudo_sword": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:shakudo_sword"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.matchaflavoured.story.obtain_shakudo_tool.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "matchaflavoured:shakudo_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.matchaflavoured.story.obtain_shakudo_tool.title"
+    }
+  },
+  "requirements": [
+    [
+      "shakudo_sword",
+      "shakudo_pickaxe",
+      "shakudo_axe",
+      "shakudo_shovel",
+      "shakudo_hoe",
+      "shakudo_helmet",
+      "shakudo_chestplate",
+      "shakudo_leggings",
+      "shakudo_boots"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

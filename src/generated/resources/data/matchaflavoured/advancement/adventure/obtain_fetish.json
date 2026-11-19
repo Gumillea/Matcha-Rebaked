@@ -1,0 +1,45 @@
+{
+  "parent": "matchaflavoured:adventure/obtain_brush",
+  "criteria": {
+    "fetish_lament": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:clay_fetish_lament"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "fetish_rejoice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:clay_fetish_rejoice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.matchaflavoured.adventure.obtain_fetish.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "matchaflavoured:clay_fetish_rejoice"
+    },
+    "title": {
+      "translate": "advancements.matchaflavoured.adventure.obtain_fetish.title"
+    }
+  },
+  "requirements": [
+    [
+      "fetish_lament",
+      "fetish_rejoice"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

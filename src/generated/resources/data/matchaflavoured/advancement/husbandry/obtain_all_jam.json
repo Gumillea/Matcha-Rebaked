@@ -1,0 +1,221 @@
+{
+  "parent": "matchaflavoured:husbandry/obtain_jam",
+  "criteria": {
+    "canned_apples": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:canned_apples"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "canned_golden_apples": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:canned_golden_apples"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "glow_berry_jam": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:glow_berry_jam"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "mead": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:mead"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pickled_brown_mushrooms": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:pickled_brown_mushrooms"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pickled_carrots": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:pickled_carrots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pickled_crimson_fungus": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:pickled_crimson_fungus"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pickled_golden_carrots": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:pickled_golden_carrots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pickled_potatoes": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:pickled_potatoes"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pickled_red_mushrooms": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:pickled_red_mushrooms"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pickled_tomatoes": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:pickled_tomatoes"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pickled_warped_fungus": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:pickled_warped_fungus"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pumpkin_jam": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:pumpkin_jam"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "rind_jam": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:rind_jam"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "sweet_berry_jam": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:sweet_berry_jam"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.matchaflavoured.husbandry.obtain_all_jam.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "components": {
+        "minecraft:custom_data": {
+          "matchaflavoured": "pickle_everything"
+        }
+      },
+      "count": 1,
+      "id": "matchaflavoured:icon"
+    },
+    "title": {
+      "translate": "advancements.matchaflavoured.husbandry.obtain_all_jam.title"
+    }
+  },
+  "requirements": [
+    [
+      "glow_berry_jam"
+    ],
+    [
+      "sweet_berry_jam"
+    ],
+    [
+      "pumpkin_jam"
+    ],
+    [
+      "rind_jam"
+    ],
+    [
+      "canned_apples"
+    ],
+    [
+      "canned_golden_apples"
+    ],
+    [
+      "pickled_carrots"
+    ],
+    [
+      "pickled_golden_carrots"
+    ],
+    [
+      "pickled_potatoes"
+    ],
+    [
+      "pickled_tomatoes"
+    ],
+    [
+      "pickled_brown_mushrooms"
+    ],
+    [
+      "pickled_red_mushrooms"
+    ],
+    [
+      "pickled_crimson_fungus"
+    ],
+    [
+      "pickled_warped_fungus"
+    ],
+    [
+      "mead"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

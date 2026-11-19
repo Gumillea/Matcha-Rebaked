@@ -1,0 +1,68 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:benzene"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:stabilized_estus"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:hell_bound_book"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_benzene": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:benzene"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_enchanted_book": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:enchanted_book"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_stabilized_estus": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:stabilized_estus"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "matchaflavoured:shaped/hell_bound_book_binding_curse"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_benzene",
+      "has_stabilized_estus",
+      "has_enchanted_book"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "matchaflavoured:shaped/hell_bound_book_binding_curse"
+    ]
+  }
+}

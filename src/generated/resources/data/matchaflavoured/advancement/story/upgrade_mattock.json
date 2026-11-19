@@ -1,0 +1,111 @@
+{
+  "parent": "matchaflavoured:story/obtain_generic_upgrade_smithing_template",
+  "criteria": {
+    "electrum_dolabra": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:electrum_dolabra"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "electrum_mattock": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:electrum_mattock"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "hepatizon_dolabra": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:hepatizon_dolabra"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "hepatizon_mattock": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:hepatizon_mattock"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "shakudo_dolabra": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:shakudo_dolabra"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "shakudo_mattock": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:shakudo_mattock"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "steel_dolabra": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:steel_dolabra"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "steel_mattock": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:steel_mattock"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.matchaflavoured.story.upgrade_mattock.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "matchaflavoured:steel_dolabra"
+    },
+    "title": {
+      "translate": "advancements.matchaflavoured.story.upgrade_mattock.title"
+    }
+  },
+  "requirements": [
+    [
+      "steel_dolabra",
+      "steel_mattock",
+      "hepatizon_dolabra",
+      "hepatizon_mattock",
+      "shakudo_dolabra",
+      "shakudo_mattock",
+      "electrum_dolabra",
+      "electrum_mattock"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,46 @@
+{
+  "parent": "matchaflavoured:adventure/obtain_opal",
+  "criteria": {
+    "ruby": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "minecraft:attribute_modifiers": {
+                "modifiers": []
+              },
+              "minecraft:enchantments": {
+                "levels": {}
+              },
+              "minecraft:lore": [],
+              "minecraft:max_stack_size": 64,
+              "minecraft:rarity": "matchaflavoured:ruby",
+              "minecraft:repair_cost": 0
+            },
+            "items": "matchaflavoured:ruby"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.matchaflavoured.adventure.obtain_ruby.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "matchaflavoured:ruby"
+    },
+    "title": {
+      "translate": "advancements.matchaflavoured.adventure.obtain_ruby.title"
+    }
+  },
+  "requirements": [
+    [
+      "ruby"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

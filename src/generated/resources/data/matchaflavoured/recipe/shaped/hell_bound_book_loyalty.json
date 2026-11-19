@@ -1,0 +1,94 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "matchaflavoured:fishes/three_stars"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "matchaflavoured:fishes/two_stars"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "matchaflavoured:fishes/one_star"
+      }
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:hell_bound_book"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:hell_bound_book"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "minecraft:azure_bluet"
+    },
+    "b": {
+      "type": "neoforge:components",
+      "components": {
+        "minecraft:attribute_modifiers": {
+          "modifiers": []
+        },
+        "minecraft:enchantments": {
+          "levels": {}
+        },
+        "minecraft:lore": [],
+        "minecraft:max_stack_size": 1,
+        "minecraft:rarity": "uncommon",
+        "minecraft:repair_cost": 0,
+        "minecraft:stored_enchantments": {
+          "levels": {
+            "minecraft:binding_curse": 1
+          }
+        }
+      },
+      "items": "matchaflavoured:hell_bound_book"
+    },
+    "e": {
+      "item": "minecraft:nautilus_shell"
+    },
+    "f": {
+      "tag": "matchaflavoured:fishes/two_stars"
+    },
+    "o": {
+      "tag": "matchaflavoured:fishes/one_star"
+    },
+    "t": {
+      "tag": "matchaflavoured:fishes/three_stars"
+    }
+  },
+  "pattern": [
+    "oao",
+    "fbf",
+    "tet"
+  ],
+  "result": {
+    "components": {
+      "minecraft:custom_data": {
+        "matchaflavoured": "glaucus"
+      },
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "minecraft:loyalty": 1,
+          "minecraft:luck_of_the_sea": 3,
+          "minecraft:lure": 3
+        }
+      }
+    },
+    "count": 1,
+    "id": "matchaflavoured:hell_bound_book"
+  }
+}

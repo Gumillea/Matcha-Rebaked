@@ -110,7 +110,6 @@ public class MFItems {
 
     public static final DeferredHolder<Item, Item> FRENCH_TOAST = regFood("french_toast", new Item.Properties().food(MFFoods.FRENCH_TOAST), 10, FoodItem.Type.SNACK);
     public static final DeferredHolder<Item, Item> HONIED_FRENCH_TOAST = regFood("honied_french_toast", new Item.Properties().food(MFFoods.HONIED_FRENCH_TOAST), 10, FoodItem.Type.SNACK);
-    public static final DeferredHolder<Item, Item> SWEET_BERRY_TOAST = regSecretFood("sweet_berry_toast", new Item.Properties().food(MFFoods.SWEET_BERRY_TOAST), 10, FoodItem.Type.SNACK, new RegConditions(Items.SWEET_BERRIES));
 
     public static final DeferredHolder<Item, Item> PUPUSA = regFood("pupusa", new Item.Properties().food(MFFoods.PUPUSA), 3, FoodItem.Type.SNACK);
     public static final DeferredHolder<Item, Item> BUNUELO = regFood("bunuelo", new Item.Properties().food(MFFoods.BUNUELO), 6, FoodItem.Type.DESSERT);
@@ -132,7 +131,6 @@ public class MFItems {
     public static final DeferredHolder<Item, Item> GLOW_BERRY_CRUMBLE = regFood("glow_berry_crumble", new Item.Properties().food(MFFoods.GLOW_BERRY_CRUMBLE), 8, FoodItem.Type.DESSERT);
     public static final DeferredHolder<Item, Item> CARROT_CUPCAKE = regFood("carrot_cupcake", new Item.Properties().food(MFFoods.CARROT_CUPCAKE), 8, FoodItem.Type.DESSERT);
     public static final DeferredHolder<Item, Item> GOLDEN_CARROT_CUPCAKE = regFood("golden_carrot_cupcake", new Item.Properties().food(MFFoods.GOLDEN_CARROT_CUPCAKE).rarity(Rarity.UNCOMMON), 8, FoodItem.Type.DESSERT);
-    public static final DeferredHolder<Item, Item> CHORUS_MOCHI = regSecretFood("chorus_mochi", new Item.Properties().food(MFFoods.CHORUS_MOCHI), 4, FoodItem.Type.DESSERT, new RegConditions(Items.POPPED_CHORUS_FRUIT));
 
     public static final DeferredHolder<Item, Item> ICE_CREAM = regFood("ice_cream", new Item.Properties().food(MFFoods.ICE_CREAM), 8, FoodItem.Type.DESSERT);
     public static final DeferredHolder<Item, Item> PUERQUITO = regFood("puerquito", new Item.Properties().food(MFFoods.PUERQUITO), 2, FoodItem.Type.MISC);
@@ -153,8 +151,6 @@ public class MFItems {
     public static final DeferredHolder<Item, Item> STROGANOFF = regBowlFood("stroganoff", new Item.Properties().food(MFFoods.STROGANOFF), 16, FoodItem.Type.MEAL);
     public static final DeferredHolder<Item, Item> RED_MUSHROOM_STROGANOFF = regBowlFood("red_mushroom_stroganoff", new Item.Properties().food(MFFoods.RED_MUSHROOM_STROGANOFF), 12, FoodItem.Type.MEAL);
     public static final DeferredHolder<Item, Item> CRIMSON_FUNGUS_STROGANOFF = regBowlFood("crimson_fungus_stroganoff", new Item.Properties().food(MFFoods.CRIMSON_FUNGUS_STROGANOFF), 12, FoodItem.Type.MEAL);
-    public static final DeferredHolder<Item, Item> WARPED_FUNGUS_STROGANOFF = regSecretFood("warped_fungus_stroganoff", new Item.Properties().food(MFFoods.WARPED_FUNGUS_STROGANOFF).craftRemainder(Items.BOWL), 12, FoodItem.Type.MEAL, new RegConditions(Items.WARPED_FUNGUS));
-    public static final DeferredHolder<Item, Item> GNOCCHI = regSecretFood("gnocchi", new Item.Properties().food(MFFoods.GNOCCHI), 16, FoodItem.Type.MEAL, new RegConditions(Items.POTATO));
     public static final DeferredHolder<Item, Item> KONTOMIRE_STEW = regBowlFood("kontomire_stew", new Item.Properties().food(MFFoods.KONTOMIRE_STEW), 12, FoodItem.Type.SOUP);
     public static final DeferredHolder<Item, Item> PAD_THAI = regBowlFood("pad_thai", new Item.Properties().food(MFFoods.PAD_THAI), 10, FoodItem.Type.MEAL);
 
@@ -180,6 +176,11 @@ public class MFItems {
     public static final DeferredHolder<Item, Item> PICKLED_CRIMSON_FUNGUS = regCannedFood("pickled_crimson_fungus", new Item.Properties().food(MFFoods.PICKLED_CRIMSON_FUNGUS), 3);
     public static final DeferredHolder<Item, Item> PICKLED_WARPED_FUNGUS = regCannedFood("pickled_warped_fungus", new Item.Properties().food(MFFoods.PICKLED_WARPED_FUNGUS), 3);
 
+    public static final DeferredHolder<Item, Item> WARPED_FUNGUS_STROGANOFF = regSecretFood("warped_fungus_stroganoff", new Item.Properties().food(MFFoods.WARPED_FUNGUS_STROGANOFF).craftRemainder(Items.BOWL), 12, FoodItem.Type.MEAL, new RegConditions(Items.WARPED_FUNGUS));
+    public static final DeferredHolder<Item, Item> SWEET_BERRY_TOAST = regSecretFood("sweet_berry_toast", new Item.Properties().food(MFFoods.SWEET_BERRY_TOAST), 10, FoodItem.Type.SNACK, new RegConditions(Items.SWEET_BERRIES));
+    public static final DeferredHolder<Item, Item> CHORUS_MOCHI = regSecretFood("chorus_mochi", new Item.Properties().food(MFFoods.CHORUS_MOCHI), 4, FoodItem.Type.DESSERT, new RegConditions(Items.POPPED_CHORUS_FRUIT));
+    public static final DeferredHolder<Item, Item> GNOCCHI = regSecretFood("gnocchi", new Item.Properties().food(MFFoods.GNOCCHI), 16, FoodItem.Type.MEAL, new RegConditions(Items.POTATO));
+
     public static final DeferredHolder<Item, Item> FLOUR = HELPER.reg("flour", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> FLOUR_BAG = HELPER.reg("flour_bag", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> DOUGH = HELPER.reg("dough", () -> new Item(new Item.Properties()));
@@ -201,6 +202,7 @@ public class MFItems {
     public static final DeferredHolder<Item, Item> SULFUR_CHUNK = HELPER.reg("sulfur_chunk", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> PHOSPHOR = HELPER.reg("phosphor", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> BENZENE = HELPER.reg("benzene", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> HELL_BOUND_BOOK = HELPER.reg("hell_bound_book", () -> new HellBoundBookItem(new Item.Properties()));
 
     public static final DeferredHolder<Item, Item> RAW_DIAMOND = HELPER.reg("raw_diamond", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> RAW_SILVER = HELPER.reg("raw_silver", () -> new Item(new Item.Properties()));
@@ -320,6 +322,9 @@ public class MFItems {
     public static final DeferredHolder<Item, Item> MUSIC_DISC_LABYRINTHINE = HELPER.regRecord("music_disc_labyrinthine", new Item.Properties());
     public static final DeferredHolder<Item, Item> MUSIC_DISC_MALACHITE = HELPER.regRecord("music_disc_malachite", new Item.Properties());
 
+    //misc
+    public static final DeferredHolder<Item, Item> ICON = HELPER.reg("icon", () -> new Item(new Item.Properties()));
+
     public static DeferredHolder<Item, Item> regFood(String name, Item.Properties properties, SoundEvent sound, float amount, FoodItem.Type type, RegConditions conditions) {
         return HELPER.reg(name, () -> new MFFoodItem(properties, sound, FoodItem.getDefaultDuration(), amount, type), conditions);
     }
@@ -372,16 +377,16 @@ public class MFItems {
         return regCannedFood(name, properties, amount, null);
     }
 
-    public static DeferredHolder<Item, Item> regSecretFood(String name, Item.Properties properties, float amount, FoodItem.Type type, RegConditions conditions) {
-        return HELPER.reg(name, () -> new SecretFoodItem(properties, amount, type), conditions);
-    }
-
     public static DeferredHolder<Item, Item> regDolabraItem(String name, Item.Properties properties, Tier tier, int damage, float attackSpeed, RegConditions conditions) {
         return HELPER.reg(name, () -> new DolabraItem(tier, properties.attributes(AxeItem.createAttributes(tier, (float)damage, attackSpeed))), conditions);
     }
 
     public static DeferredHolder<Item, Item> regMattockItem(String name, Item.Properties properties, Tier tier, int damage, float attackSpeed, RegConditions conditions) {
         return HELPER.reg(name, () -> new MattockItem(tier, properties.attributes(AxeItem.createAttributes(tier, (float)damage, attackSpeed))), conditions);
+    }
+
+    public static DeferredHolder<Item, Item> regSecretFood(String name, Item.Properties properties, float amount, FoodItem.Type type, RegConditions conditions) {
+        return HELPER.reg(name, () -> new SecretFoodItem(properties, amount, type), conditions);
     }
 
     static class MFItemCond {

@@ -39,6 +39,7 @@ public class MatchaFlavouredConfig {
     public static class Common {
         public static ModConfigSpec.BooleanValue ENABLE_NATURAL_REGEN;
         public static ModConfigSpec.BooleanValue ENABLE_KEEP_INVENTORY_ALWAYS;
+        public static ModConfigSpec.BooleanValue ENABLE_OBOL;
         public static ModConfigSpec.DoubleValue CRYSTAL_HEART_MAXIMUM;
         public static ModConfigSpec.DoubleValue FOOD_REGEN_MAXIMUM;
         Common(ModConfigSpec.Builder builder) {
@@ -46,6 +47,8 @@ public class MatchaFlavouredConfig {
             ENABLE_NATURAL_REGEN = builder.comment("Allows the ending effect of Exuberant to be changed to restore health.").define("naturalRegen", false);
             ENABLE_KEEP_INVENTORY_ALWAYS = builder.comment("Allows the ending effect of Exuberant to be changed to restore health.").define("keepInventoryAlways", true);
             builder.pop();
+            builder.push("Overhaul");
+            ENABLE_OBOL = builder.comment("Allows the ending effect of Exuberant to be changed to restore health.").define("obol", true);builder.pop();
             builder.push("Balance");
             CRYSTAL_HEART_MAXIMUM = builder.comment("Allows the ending effect of Exuberant to be changed to restore health.").defineInRange("crystalHeartMaximum", 20.0D, 0, Double.MAX_VALUE);
             FOOD_REGEN_MAXIMUM = builder.comment("Allows the ending effect of Exuberant to be changed to restore health.").defineInRange("foodRegenMaximum", 20.0D, 0, Double.MAX_VALUE);

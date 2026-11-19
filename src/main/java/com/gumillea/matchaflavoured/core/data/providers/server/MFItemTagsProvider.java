@@ -16,6 +16,7 @@ import com.gumillea.matchaflavoured.MatchaFlavoured;
 import com.gumillea.matchaflavoured.common.item.DolabraItem;
 import com.gumillea.matchaflavoured.common.item.EarringItem;
 import com.gumillea.matchaflavoured.common.item.MattockItem;
+import com.gumillea.matchaflavoured.core.data.tags.MFBlockTags;
 import com.gumillea.matchaflavoured.core.data.tags.MFItemTags;
 import com.gumillea.matchaflavoured.core.reg.MFItems;
 import net.minecraft.core.HolderLookup;
@@ -41,6 +42,67 @@ public class MFItemTagsProvider extends IPItemTagsProvider {
     public void addManualTags() {
         autoGeneItemTags(this, modId);
 
+        this.copy(MFBlockTags.SACKS, MFItemTags.SACKS);
+
+        addIfExist(MFItemTags.ONE_STAR_FISHES,
+                Items.SALMON,
+                Items.COD,
+                Items.TROPICAL_FISH,
+                Items.PUFFERFISH,
+                ALASKA_BLACKFISH.get(),
+                ANCHOVY.get(),
+                BLUEGILL.get(),
+                BUJURQUI.get(),
+                CRAPPIE.get(),
+                FRESHWATER_PUFFERFISH.get(),
+                GUPPY.get(),
+                HUMPBACK_WHITEFISH.get(),
+                MEDITERRANEAN_KILLIFISH.get(),
+                RAINBOW_WRASSE.get(),
+                SHAD.get(),
+                STRIPED_PERCH.get()
+        );
+
+        addIfExist(MFItemTags.TWO_STARS_FISHES,
+                SPOONHEAD_SCULPIN.get(),
+                WALLEYE.get(),
+                CARP.get(),
+                LAMPREY.get(),
+                PIRANHA.get(),
+                HERRING.get(),
+                BLACK_SEABASS.get(),
+                FLYING_FISH.get(),
+                MAHI_MAHI.get(),
+                GURNARD.get()
+        );
+
+        addIfExist(MFItemTags.THREE_STARS_FISHES,
+                NORTHERN_PIKE.get(),
+                GAR.get(),
+                CATFISH.get(),
+                TUNISIAN_BARB.get(),
+                ARMOURED_CATFISH.get(),
+                WOLFFISH.get(),
+                STURGEON.get(),
+                FLOUNDER.get(),
+                PAINTED_MORAY.get(),
+                MONKFISH.get(),
+                CREAKING_FISH.get()
+        );
+
+        addIfExist(MFItemTags.FOUR_STARS_FISHES,
+                SIBERIAN_STURGEON.get(),
+                MUSKELLUNGE.get(),
+                BASS.get(),
+                EUROPEAN_EEL.get(),
+                ARAPAIMA.get(),
+                SKATE.get(),
+                OPAH.get(),
+                BLUE_MARLIN.get(),
+                OARFISH.get(),
+                ECHO_EEL.get()
+        );
+
         addIfExist(MFItemTags.DOUGH, DOUGH.get());
         addIfExist(MFItemTags.FLOUR, FLOUR.get());
 
@@ -65,6 +127,7 @@ public class MFItemTagsProvider extends IPItemTagsProvider {
         addIfExist(ItemTags.PICKAXES, MFItemTags.DOLABRAS);
         addIfExist(ItemTags.HOES, MFItemTags.MATTOCKS);
         addIfExist(ItemTags.SHOVELS, MFItemTags.MATTOCKS);
+        addIfExist(ItemTags.BOOKSHELF_BOOKS, HELL_BOUND_BOOK.get());
     }
 
     public static void autoGeneItemTags(IPItemTagsProvider provider, String modId) {

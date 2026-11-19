@@ -22,6 +22,8 @@ public class MFBiomeTags {
 
     public static final TagKey<Biome> IS_BRACKISH_WATER = isSaltwaterTag("is_brackish_water");
 
+    public static final TagKey<Biome> HAS_ABBEY = tag("has_structure/abbey_overgrown");
+
     private static TagKey<Biome> tag(String name) {
         return CompatUtil.biomeTag(MatchaFlavoured.MODID, name);
     }

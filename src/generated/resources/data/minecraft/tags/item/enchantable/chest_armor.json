@@ -1,9 +1,9 @@
 {
   "values": [
-    "matchaflavoured:copper_chestplate",
     "matchaflavoured:steel_chestplate",
-    "matchaflavoured:hepatizon_chestplate",
     "matchaflavoured:electrum_chestplate",
+    "matchaflavoured:hepatizon_chestplate",
+    "matchaflavoured:copper_chestplate",
     "matchaflavoured:shakudo_chestplate"
   ]
 }

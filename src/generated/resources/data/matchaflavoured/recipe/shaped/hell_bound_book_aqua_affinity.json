@@ -1,0 +1,62 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:hell_bound_book"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:hell_bound_book"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": {
+      "type": "neoforge:components",
+      "components": {
+        "minecraft:attribute_modifiers": {
+          "modifiers": []
+        },
+        "minecraft:enchantments": {
+          "levels": {}
+        },
+        "minecraft:lore": [],
+        "minecraft:max_stack_size": 1,
+        "minecraft:rarity": "uncommon",
+        "minecraft:repair_cost": 0,
+        "minecraft:stored_enchantments": {
+          "levels": {
+            "minecraft:binding_curse": 1
+          }
+        }
+      },
+      "items": "matchaflavoured:hell_bound_book"
+    },
+    "e": {
+      "item": "minecraft:nautilus_shell"
+    }
+  },
+  "pattern": [
+    " e ",
+    "ebe",
+    " e "
+  ],
+  "result": {
+    "components": {
+      "minecraft:custom_data": {
+        "matchaflavoured": "yamm"
+      },
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "minecraft:aqua_affinity": 1,
+          "minecraft:depth_strider": 2,
+          "minecraft:respiration": 2,
+          "minecraft:riptide": 1
+        }
+      }
+    },
+    "count": 1,
+    "id": "matchaflavoured:hell_bound_book"
+  }
+}

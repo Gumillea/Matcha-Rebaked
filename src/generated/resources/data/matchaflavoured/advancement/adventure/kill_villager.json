@@ -1,0 +1,38 @@
+{
+  "parent": "minecraft:adventure/trade",
+  "criteria": {
+    "villager": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "minecraft:villager"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.matchaflavoured.adventure.kill_villager.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "matchaflavoured:wooden_cross"
+    },
+    "title": {
+      "translate": "advancements.matchaflavoured.adventure.kill_villager.title"
+    }
+  },
+  "requirements": [
+    [
+      "villager"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

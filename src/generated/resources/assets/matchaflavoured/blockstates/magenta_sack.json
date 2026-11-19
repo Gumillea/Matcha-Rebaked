@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "matchaflavoured:block/magenta_sack_closed"
+    },
+    "open=true": {
+      "model": "matchaflavoured:block/magenta_sack_open"
+    }
+  }
+}

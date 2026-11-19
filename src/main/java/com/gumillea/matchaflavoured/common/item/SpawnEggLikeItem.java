@@ -1,5 +1,6 @@
 package com.gumillea.matchaflavoured.common.item;
 
+import com.gumillea.matchaflavoured.core.reg.MFItems;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -11,6 +12,9 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.entity.npc.VillagerType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.item.Item;
@@ -28,6 +32,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -67,7 +72,10 @@ public class SpawnEggLikeItem extends Item {
                 }
 
                 EntityType<?> entitytype = this.getType(itemstack);
-                if (entitytype.spawn((ServerLevel)level, itemstack, context.getPlayer(), blockpos1, MobSpawnType.SPAWN_EGG, true, !Objects.equals(blockpos, blockpos1) && direction == Direction.UP) != null) {
+                Entity entity = entitytype.spawn((ServerLevel)level, itemstack, context.getPlayer(), blockpos1, MobSpawnType.SPAWN_EGG, true, !Objects.equals(blockpos, blockpos1) && direction == Direction.UP);
+
+                if (entity != null) {
+                    applicationEffect(entity, level);
                     itemstack.shrink(1);
                     level.gameEvent(context.getPlayer(), GameEvent.ENTITY_PLACE, blockpos);
                 }
@@ -94,6 +102,7 @@ public class SpawnEggLikeItem extends Item {
                 if (entity == null) {
                     return InteractionResultHolder.pass(itemstack);
                 } else {
+                    applicationEffect(entity, level);
                     itemstack.consume(1, player);
                     player.awardStat(Stats.ITEM_USED.get(this));
                     level.gameEvent(player, GameEvent.ENTITY_PLACE, entity.position());
@@ -150,4 +159,19 @@ public class SpawnEggLikeItem extends Item {
         return this.defaultType;
     }
 
+    private void applicationEffect(Entity entity, Level level) {
+        if (level.isClientSide()) return;
+        if (this != MFItems.APPLICATION.get() || !(entity instanceof Villager villager)) return;
+
+        List<VillagerType> variants = BuiltInRegistries.VILLAGER_TYPE.stream().toList();
+        villager.setVariant(variants.get(level.getRandom().nextInt(variants.size())));
+
+        double chance = level.getRandom().nextDouble();
+
+        if (chance < 0.1F) {
+            villager.setBaby(true);
+        } else if (chance > 0.95F) {
+            villager.setVillagerData(villager.getVillagerData().setProfession(VillagerProfession.NITWIT));
+        }
+    }
 }

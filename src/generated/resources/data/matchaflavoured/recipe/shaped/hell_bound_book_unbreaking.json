@@ -1,0 +1,80 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:estus_dust"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:gems/diamond"
+      }
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:hell_bound_book"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:divine_fragment"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:hell_bound_book"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": {
+      "type": "neoforge:components",
+      "components": {
+        "minecraft:attribute_modifiers": {
+          "modifiers": []
+        },
+        "minecraft:enchantments": {
+          "levels": {}
+        },
+        "minecraft:lore": [],
+        "minecraft:max_stack_size": 1,
+        "minecraft:rarity": "uncommon",
+        "minecraft:repair_cost": 0,
+        "minecraft:stored_enchantments": {
+          "levels": {
+            "minecraft:binding_curse": 1
+          }
+        }
+      },
+      "items": "matchaflavoured:hell_bound_book"
+    },
+    "c": {
+      "tag": "c:gems/diamond"
+    },
+    "d": {
+      "item": "matchaflavoured:estus_dust"
+    },
+    "f": {
+      "item": "matchaflavoured:divine_fragment"
+    }
+  },
+  "pattern": [
+    "dfd",
+    "cbc",
+    "dcd"
+  ],
+  "result": {
+    "components": {
+      "minecraft:custom_data": {
+        "matchaflavoured": "prometheus"
+      },
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "minecraft:unbreaking": 2
+        }
+      }
+    },
+    "count": 1,
+    "id": "matchaflavoured:hell_bound_book"
+  }
+}

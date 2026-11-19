@@ -1,0 +1,27 @@
+{
+  "record.crete": {
+    "sounds": [
+      "matchaflavoured:record/crete"
+    ]
+  },
+  "record.elegy_of_the_abbey": {
+    "sounds": [
+      "matchaflavoured:record/elegy_of_the_abbey"
+    ]
+  },
+  "record.golden": {
+    "sounds": [
+      "matchaflavoured:record/golden"
+    ]
+  },
+  "record.labyrinthine": {
+    "sounds": [
+      "matchaflavoured:record/labyrinthine"
+    ]
+  },
+  "record.malachite": {
+    "sounds": [
+      "matchaflavoured:record/malachite"
+    ]
+  }
+}

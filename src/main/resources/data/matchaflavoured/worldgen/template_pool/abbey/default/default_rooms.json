@@ -1,0 +1,15 @@
+{
+	"name": "matchaflavoured:abbey/default/default_rooms",
+	"fallback": "minecraft:empty",
+	"elements": [
+		{
+			"weight": 2,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"location": "matchaflavoured:abbey/default/entrances/tutorial",
+				"processors": "matchaflavoured:abbey_tower"
+			}
+		}
+	]
+}

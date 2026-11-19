@@ -2,6 +2,7 @@ package com.gumillea.matchaflavoured.core.data.providers.server;
 
 
 import com.gumillea.inlandport.core.data.providers.server.IPRecipeProvider;
+import com.gumillea.inlandport.core.util.helpers.reg.ItemHelper;
 import com.gumillea.inlandport.core.util.tags.IPItemTags;
 import com.gumillea.inlandport.core.util.utils.CompatUtil;
 import com.gumillea.inlandport.core.util.utils.RegUtil;
@@ -9,19 +10,29 @@ import com.gumillea.matchaflavoured.MatchaFlavoured;
 
 import com.gumillea.matchaflavoured.common.item.SecretRecipeItem;
 import com.gumillea.matchaflavoured.core.data.tags.MFItemTags;
+import com.gumillea.matchaflavoured.core.reg.MFItems;
+import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
@@ -94,13 +105,13 @@ public class MFRecipeProvider extends IPRecipeProvider {
         simpleSmithing(output, GENERIC_UPGRADE_SMITHING_TEMPLATE.get(), STEEL_ALLOY, Ingredient.of(IRON_DOLABRA.get(), Items.IRON_AXE), STEEL_DOLABRA.get());
         simpleSmithing(output, GENERIC_UPGRADE_SMITHING_TEMPLATE.get(), HEPATIZON_ALLOY, Ingredient.of(COPPER_MATTOCK.get(), Items.STONE_HOE), HEPATIZON_MATTOCK.get());
         simpleSmithing(output, GENERIC_UPGRADE_SMITHING_TEMPLATE.get(), HEPATIZON_ALLOY, Ingredient.of(COPPER_DOLABRA.get(), Items.STONE_AXE), HEPATIZON_DOLABRA.get());
-        simpleSmithing(output, GENERIC_UPGRADE_SMITHING_TEMPLATE.get(), SHAKUDO_ALLOY, Ingredient.of(COPPER_MATTOCK.get(), Items.STONE_HOE), SHAKUDO_MATTOCK.get());
-        simpleSmithing(output, GENERIC_UPGRADE_SMITHING_TEMPLATE.get(), SHAKUDO_ALLOY, Ingredient.of(COPPER_DOLABRA.get(), Items.STONE_AXE), SHAKUDO_DOLABRA.get());
-        simpleSmithing(output, GENERIC_UPGRADE_SMITHING_TEMPLATE.get(), ELECTRUM_ALLOY, Ingredient.of(DIAMOND_MATTOCK.get(), Items.DIAMOND_HOE), ELECTRUM_MATTOCK.get());
-        simpleSmithing(output, GENERIC_UPGRADE_SMITHING_TEMPLATE.get(), ELECTRUM_ALLOY, Ingredient.of(DIAMOND_DOLABRA.get(), Items.DIAMOND_AXE), ELECTRUM_DOLABRA.get());
+        simpleSmithing(output, GENERIC_UPGRADE_SMITHING_TEMPLATE.get(), SHAKUDO_ALLOY, Ingredient.of(COPPER_MATTOCK.get(), Items.STONE_HOE), SHAKUDO_MATTOCK.get(), new Pair[]{Pair.of(Enchantments.SILK_TOUCH, 1)});
+        simpleSmithing(output, GENERIC_UPGRADE_SMITHING_TEMPLATE.get(), SHAKUDO_ALLOY, Ingredient.of(COPPER_DOLABRA.get(), Items.STONE_AXE), SHAKUDO_DOLABRA.get(), new Pair[]{Pair.of(Enchantments.SILK_TOUCH, 1)});
+        simpleSmithing(output, GENERIC_UPGRADE_SMITHING_TEMPLATE.get(), ELECTRUM_ALLOY, Ingredient.of(DIAMOND_MATTOCK.get(), Items.DIAMOND_HOE), ELECTRUM_MATTOCK.get(), new Pair[]{Pair.of(Enchantments.FORTUNE, 2)});
+        simpleSmithing(output, GENERIC_UPGRADE_SMITHING_TEMPLATE.get(), ELECTRUM_ALLOY, Ingredient.of(DIAMOND_DOLABRA.get(), Items.DIAMOND_AXE), ELECTRUM_DOLABRA.get(), new Pair[]{Pair.of(Enchantments.FORTUNE, 2)});
 
         simpleSmithing(output, BLUEPRINT.get(), STEEL_ALLOY, Items.SHEARS, STEEL_SHEARS.get());
-        simpleSmithing(output, BLUEPRINT.get(), MFItemTags.INGOT_SILVER, WARDING_SWORD, SILVER_SWORD.get());
+        simpleSmithing(output, BLUEPRINT.get(), MFItemTags.INGOT_SILVER, WARDING_SWORD, SILVER_SWORD.get(), new Pair[]{Pair.of(Enchantments.SMITE, 2)});
         simpleSmithing(output, BLUEPRINT.get(), NAZAR, Items.IRON_SWORD, WARDING_SWORD.get());
         simpleSmithing(output, BLUEPRINT.get(), NAZAR, Items.SHIELD, WARDING_SHIELD.get());
 
@@ -117,11 +128,14 @@ public class MFRecipeProvider extends IPRecipeProvider {
         simpleSmithing(output, BLUEPRINT.get(), MFItemTags.INGOT_SILVER, OPAL, OPAL_EARRINGS.get());
         simpleSmithing(output, BLUEPRINT.get(), MFItemTags.INGOT_SILVER, TOPAZ, TOPAZ_EARRINGS.get());
 
-        alloySmithing(output, BLUEPRINT.get(), Items.IRON_INGOT, STEEL_ALLOY.get());
-        alloySmithing(output, BLUEPRINT.get(), Items.DIAMOND, ELECTRUM_ALLOY.get());
+        alloyTools(output, BLUEPRINT.get(), Items.IRON_INGOT, STEEL_ALLOY.get());
+        alloyArmors(output, BLUEPRINT.get(), Items.IRON_INGOT, STEEL_ALLOY.get(), new Pair[]{Pair.of(Enchantments.BLAST_PROTECTION, 3)});
+
+        alloyTools(output, BLUEPRINT.get(), Items.DIAMOND, ELECTRUM_ALLOY.get(), new Pair[]{Pair.of(Enchantments.FORTUNE, 3)});
+        alloyArmors(output, BLUEPRINT.get(), Items.DIAMOND, ELECTRUM_ALLOY.get());
 
         alloyTools(output, BLUEPRINT.get(), Items.STONE, HEPATIZON_ALLOY.get());
-        alloyTools(output, BLUEPRINT.get(), Items.STONE, SHAKUDO_ALLOY.get());
+        alloyTools(output, BLUEPRINT.get(), Items.STONE, SHAKUDO_ALLOY.get(), new Pair[]{Pair.of(Enchantments.SILK_TOUCH, 1)});
 
         armorsRecipe(output, Items.COPPER_INGOT);
         extraToolsRecipe(output, Items.COPPER_INGOT);
@@ -278,10 +292,33 @@ public class MFRecipeProvider extends IPRecipeProvider {
         shapedRecipe(output, RecipeCategory.TOOLS, NAZAR.get(), 1, new String[]{"ell", "lwl", "lle"}, Map.of('w', Items.QUARTZ, 'l', Tags.Items.GEMS_LAPIS, 'e', ESTUS_DUST));
         shapedRecipe(output, RecipeCategory.MISC, WARDING_STONE.get(), 1, new String[]{"cnc", "nsn", "cnc"}, Map.of('c', Items.CHISELED_STONE_BRICKS, 'n', NAZAR, 's', STABILIZED_ESTUS));
 
+        shapedRecipe(output, RecipeCategory.REDSTONE, COPPER_EYE.get(), 4, new String[]{"scs", "crc", "scs"}, Map.of('c', Tags.Items.INGOTS_COPPER, 's', Blocks.STONE_BRICKS, 'r', Items.REDSTONE));
         shapedRecipe(output, RecipeCategory.TOOLS, COPPER_SHEARS.get(), 1, new String[]{" c ", "c  "}, Map.of('c', Tags.Items.INGOTS_COPPER));
         shapedRecipe(output, RecipeCategory.MISC, Items.ANVIL, 1, new String[]{"sss", " i ", "iii"}, Map.of('s', STEEL_ALLOY, 'i', Tags.Items.INGOTS_IRON));
         shapedRecipe(output, RecipeCategory.MISC, Items.TORCH, 4, new String[]{"c ", "s "}, Map.of('s', Items.STICK, 'c', SHORT_DRY_GRASS));
         shapedRecipe(output, RecipeCategory.MISC, STABILIZED_ESTUS.get(), 1, new String[]{"ebe", "eye", "eee"}, Map.of('e', ESTUS_DUST, 'b', BENZENE, 'y', Items.ENDER_PEARL));
+
+        shapedRecipe(output, RecipeCategory.MISC, BASE_BOOK, new String[]{" b ", " s ", " e "}, Map.of('e', Items.ENCHANTED_BOOK, 'b', BENZENE, 's', STABILIZED_ESTUS));
+        shapedRecipe(output, RecipeCategory.MISC, createHBBook("arachnae", Pair.of(Enchantments.BANE_OF_ARTHROPODS, 5)), new String[]{" e ", "ebe", " e "}, Map.of('e', Items.SPIDER_EYE, 'b', BASE_BOOK));
+        shapedRecipe(output, RecipeCategory.MISC, createHBBook("yamm",  Pair.of(Enchantments.RIPTIDE, 1), Pair.of(Enchantments.RESPIRATION, 2), Pair.of(Enchantments.AQUA_AFFINITY, 1), Pair.of(Enchantments.DEPTH_STRIDER, 2)), new String[]{" e ", "ebe", " e "}, Map.of('e', Items.NAUTILUS_SHELL, 'b', BASE_BOOK));
+        shapedRecipe(output, RecipeCategory.MISC, createHBBook("god_king", Pair.of(Enchantments.CHANNELING, 1), Pair.of(Enchantments.SMITE, 3)), new String[]{"ese", "sbs", "ege"}, Map.of('e', ESTUS_DUST, 's', MFItemTags.INGOT_SILVER, 'g', Tags.Items.INGOTS_GOLD, 'b', BASE_BOOK));
+        shapedRecipe(output, RecipeCategory.MISC, createHBBook("talos", Pair.of(Enchantments.DENSITY, 2), Pair.of(Enchantments.KNOCKBACK, 2), Pair.of(Enchantments.PUNCH, 2)), new String[]{"isi", "ibi", "iii"}, Map.of('i', Items.IRON_BLOCK, 's', STEEL_ALLOY, 'b', BASE_BOOK));
+        shapedRecipe(output, RecipeCategory.MISC, createHBBook("daedalus", Pair.of(Enchantments.EFFICIENCY, 3), Pair.of(Enchantments.UNBREAKING, 3)), new String[]{"efe", "pba", "ede"}, Map.of('e', ESTUS_DUST, 'f', DIVINE_FAVOR, 'p', Items.DIAMOND_PICKAXE, 'a', Items.DIAMOND_AXE, 'd', Tags.Items.GEMS_DIAMOND, 'b', BASE_BOOK));
+        shapedRecipe(output, RecipeCategory.MISC, createHBBook("icarus", Pair.of(Enchantments.FEATHER_FALLING, 2)), new String[]{"ehe", "fbf", "efe"}, Map.of('e', Items.WIND_CHARGE, 'f', Tags.Items.FEATHERS, 'h', Items.HONEYCOMB, 'b', BASE_BOOK));
+        shapedRecipe(output, RecipeCategory.MISC, createHBBook("yama", Pair.of(Enchantments.FIRE_ASPECT, 1), Pair.of(Enchantments.FLAME, 1), Pair.of(Enchantments.FIRE_PROTECTION, 3)), new String[]{"efe", "fbf", "efe"}, Map.of('e', Tags.Items.INGOTS_GOLD, 'f', Items.FIRE_CHARGE, 'b', BASE_BOOK));
+        shapedRecipe(output, RecipeCategory.MISC, createHBBook("demeter", Pair.of(Enchantments.FROST_WALKER, 2)), new String[]{"ehe", "fbf", "efe"}, Map.of('e', Items.GOLDEN_APPLE, 'f', Items.BLUE_ICE, 'h', Items.GOLDEN_HOE, 'b', BASE_BOOK));
+        shapedRecipe(output, RecipeCategory.MISC, createHBBook("paris", Pair.of(Enchantments.INFINITY, 1)), new String[]{"ses", "sbs", "sss"}, Map.of('e', Items.ENDER_PEARL, 's', Items.SPECTRAL_ARROW, 'b', BASE_BOOK));
+        shapedRecipe(output, RecipeCategory.MISC, createHBBook("midas", Pair.of(Enchantments.FORTUNE, 1), Pair.of(Enchantments.LOOTING, 3)), new String[]{"ses", "gbg", "sgs"}, Map.of('s', ESTUS_DUST, 'e', Items.OMINOUS_BOTTLE, 'g', Items.GOLD_BLOCK, 'b', BASE_BOOK));
+        shapedRecipe(output, RecipeCategory.MISC, createHBBook("ares", Pair.of(Enchantments.BREACH, 3)), new String[]{" r ", "wbs", " h "}, Map.of('s', Tags.Items.TOOLS_SHIELD, 'w', Items.IRON_SWORD, 'r', Items.RED_DYE, 'h', Items.IRON_HELMET, 'b', BASE_BOOK));
+        shapedRecipe(output, RecipeCategory.MISC, createHBBook("glaucus", Pair.of(Enchantments.LUCK_OF_THE_SEA, 3), Pair.of(Enchantments.LURE, 3), Pair.of(Enchantments.LOYALTY, 1)), new String[]{"oao", "fbf", "tet"}, Map.of('a', Items.AZURE_BLUET, 'o', MFItemTags.ONE_STAR_FISHES, 'f', MFItemTags.TWO_STARS_FISHES, 't', MFItemTags.THREE_STARS_FISHES, 'e', Items.NAUTILUS_SHELL, 'b', BASE_BOOK));
+        shapedRecipe(output, RecipeCategory.MISC, createHBBook("lu_ban", Pair.of(Enchantments.MENDING, 1)), new String[]{"dfd", "dbd", "dcd"}, Map.of('d', Tags.Items.GEMS_DIAMOND, 'f', DIVINE_FAVOR, 'c', Items.DIAMOND_BLOCK, 'b', BASE_BOOK));
+        shapedRecipe(output, RecipeCategory.MISC, createHBBook("apollo", Pair.of(Enchantments.IMPALING, 3), Pair.of(Enchantments.PIERCING, 2)), new String[]{"dfd", "cbc", "dcd"}, Map.of('d', Items.SPECTRAL_ARROW, 'f', Items.DISC_FRAGMENT_5, 'c', Tags.Items.INGOTS_GOLD, 'b', BASE_BOOK));
+        shapedRecipe(output, RecipeCategory.MISC, createHBBook("artemis", Pair.of(Enchantments.POWER, 2), Pair.of(Enchantments.MULTISHOT, 1)), new String[]{"dfd", "cbc", "dcd"}, Map.of('d', Items.SPECTRAL_ARROW, 'f', MFItemTags.INGOT_SILVER, 'c', Tags.Items.FOODS_RAW_MEAT, 'b', BASE_BOOK));
+        shapedRecipe(output, RecipeCategory.MISC, createHBBook("eros", Pair.of(Enchantments.SILK_TOUCH, 1)), new String[]{"dfd", "cbc", "dcd"}, Map.of('d', Items.ARROW, 'f', SHAKUDO_ALLOY, 'c', ESTUS_DUST, 'b', BASE_BOOK));
+        shapedRecipe(output, RecipeCategory.MISC, createHBBook("cronus", Pair.of(Enchantments.SOUL_SPEED, 2), Pair.of(Enchantments.SWIFT_SNEAK, 2)), new String[]{"dfd", "cbc", "dcd"}, Map.of('d', Items.SCULK, 'f', Items.IRON_HOE, 'c', Items.ECHO_SHARD, 'b', BASE_BOOK));
+        shapedRecipe(output, RecipeCategory.MISC, createHBBook("prometheus", Pair.of(Enchantments.UNBREAKING, 2)), new String[]{"dfd", "cbc", "dcd"}, Map.of('d', ESTUS_DUST, 'f', DIVINE_FRAGMENT, 'c', Tags.Items.GEMS_DIAMOND, 'b', BASE_BOOK));
+        shapedRecipe(output, RecipeCategory.MISC, createHBBook("aeolus", Pair.of(Enchantments.WIND_BURST, 1)), new String[]{"www", "wbw", "wcw"}, Map.of('w', Items.WIND_CHARGE, 'c', Items.GOLD_BLOCK, 'b', BASE_BOOK));
+        shapedRecipe(output, RecipeCategory.MISC, createHBBook("man", Pair.of(Enchantments.SMITE, 4)), new String[]{"dfd", "cbc", "dcd"}, Map.of('d', NAZAR, 'f', MFItemTags.INGOT_SILVER, 'c', Tags.Items.GEMS_LAPIS, 'b', BASE_BOOK));
 
         shapedRecipe(output, RecipeCategory.REDSTONE, Items.BELL, 1, new String[]{"ccc", "clc", "c c"}, Map.of('c', Tags.Items.INGOTS_COPPER, 'l', Items.LIGHTNING_ROD));
 
@@ -345,6 +382,18 @@ public class MFRecipeProvider extends IPRecipeProvider {
     }
 
 
+    @SafeVarargs
+    public final ItemStack createHBBook(String name, Pair<ResourceKey<Enchantment>, Integer>... enchantments) {
+        ItemStack stack = ItemHelper.withStoredEnchants(HELL_BOUND_BOOK.get(), 1, provider.join(), enchantments);
+        if (name != null) {
+            CompoundTag tag = new CompoundTag();
+             tag.putString(MatchaFlavoured.MODID, name);
+             stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        }
+        return stack;
+    }
+
+    public final ItemStack BASE_BOOK = createHBBook(null, Pair.of(Enchantments.BINDING_CURSE, 1));
 
     static class Ingredients {
         public static final Ingredient SHORT_GRASS = Ingredient.of(Items.SHORT_GRASS, Items.FERN);

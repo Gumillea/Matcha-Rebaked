@@ -1,0 +1,89 @@
+{
+  "parent": "matchaflavoured:story/obtain_copper_ingot",
+  "criteria": {
+    "copper_dolabra": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:copper_dolabra"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "copper_mattock": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:copper_mattock"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "diamond_dolabra": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:diamond_dolabra"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "diamond_mattock": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:diamond_mattock"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "iron_dolabra": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:iron_dolabra"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "iron_mattock": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:iron_mattock"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.matchaflavoured.story.obtain_mattock.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "matchaflavoured:copper_dolabra"
+    },
+    "title": {
+      "translate": "advancements.matchaflavoured.story.obtain_mattock.title"
+    }
+  },
+  "requirements": [
+    [
+      "copper_dolabra",
+      "copper_mattock",
+      "iron_dolabra",
+      "iron_mattock",
+      "diamond_dolabra",
+      "diamond_mattock"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

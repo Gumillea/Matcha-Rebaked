@@ -3,18 +3,21 @@ package com.gumillea.matchaflavoured.core.util;
 import com.gumillea.inlandport.core.util.helpers.AutoDataGeneHelper;
 import com.gumillea.inlandport.core.util.utils.*;
 import com.gumillea.inlandport.test.reg.IPAttributes;
-import com.gumillea.inlandport.test.reg.IPNetworkHandler;
 import com.gumillea.matchaflavoured.MatchaFlavoured;
 import com.gumillea.matchaflavoured.MatchaFlavouredConfig;
+import com.gumillea.matchaflavoured.common.block.SackBlock;
 import com.gumillea.matchaflavoured.common.effect.ExaltationEffect;
 import com.gumillea.matchaflavoured.common.item.CrystalHeartItem;
-import com.gumillea.matchaflavoured.common.item.SecretRecipeItem;
+import com.gumillea.matchaflavoured.common.item.HellBoundBookItem;
 import com.gumillea.matchaflavoured.core.data.tags.MFItemTags;
 import com.gumillea.matchaflavoured.core.reg.MFAttributes;
 import com.gumillea.matchaflavoured.core.reg.MFEffects;
+import com.gumillea.matchaflavoured.core.reg.MFItems;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ItemParticleOption;
@@ -41,6 +44,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -52,18 +56,20 @@ import net.minecraft.world.entity.monster.WitherSkeleton;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.world.entity.npc.WanderingTrader;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
+import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.EventPriority;
@@ -71,15 +77,9 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.event.AddPackFindersEvent;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
-import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.neoforged.neoforge.event.*;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
-import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
-import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
@@ -91,9 +91,11 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 import java.nio.file.Path;
 import java.util.*;
+import java.util.stream.Collectors;
 
 import static com.gumillea.inlandport.core.util.helpers.reg.CreativeTabHelper.*;
-import static com.gumillea.inlandport.core.util.utils.EventUtil.trade;
+import static com.gumillea.inlandport.core.util.utils.EventUtil.*;
+import static com.gumillea.matchaflavoured.common.item.HellBoundBookItem.Books.*;
 import static com.gumillea.matchaflavoured.core.reg.MFItems.*;
 import static com.gumillea.matchaflavoured.core.reg.MFBlocks.*;
 
@@ -117,7 +119,7 @@ public class MFEvents {
     @SubscribeEvent
     public static void addPackFinders(AddPackFindersEvent event) {
         if (event.getPackType() == PackType.CLIENT_RESOURCES) {
-            PackLocationInfo info = new PackLocationInfo("matchaflavoured", Component.literal("Matcha Flavoured"), PackSource.BUILT_IN, Optional.empty());
+            PackLocationInfo info = new PackLocationInfo(MatchaFlavoured.MODID, Component.literal("Matcha Flavoured"), PackSource.BUILT_IN, Optional.empty());
             Path resourcePath = ModList.get().getModFileById(MatchaFlavoured.MODID).getFile().findResource("resourcepacks/matchaflavoured");
             Pack pack = Pack.readMetaAndCreate(info, new PathPackResources.PathResourcesSupplier(resourcePath), PackType.CLIENT_RESOURCES, new PackSelectionConfig(false, Pack.Position.TOP, false));
             event.addRepositorySource(consumer -> consumer.accept(pack));
@@ -165,10 +167,12 @@ public class MFEvents {
 
     @SubscribeEvent
     public static void onModifyComponents(ModifyDefaultComponentsEvent event) {
+        List<Item> items = BuiltInRegistries.ITEM.entrySet().stream().map(Map.Entry::getValue).toList();
+
         event.modify(Items.DRIED_KELP, builder -> builder.set(DataComponents.FOOD, new FoodProperties.Builder().nutrition(1).saturationModifier(0.6F).alwaysEdible().fast().effect(() ->new MobEffectInstance(MobEffects.WATER_BREATHING, 200), 1.0F).build()));
 
         if (MatchaFlavouredConfig.Startup.DEFINE_HUNGER_SYSTEM.get() == 0) {
-            List<Item> foods = BuiltInRegistries.ITEM.stream().filter(item -> !AutoDataGeneHelper.isSame(RegUtil.key(item), MatchaFlavoured.MODID) && item.components().has(DataComponents.FOOD)).toList();
+            List<Item> foods = items.stream().filter(item -> !AutoDataGeneHelper.isSame(RegUtil.key(item), MatchaFlavoured.MODID) && item.components().has(DataComponents.FOOD)).toList();
             for (Item food : foods) {
                 FoodProperties properties = food.components().get(DataComponents.FOOD);
                 if (properties != null) {
@@ -176,10 +180,17 @@ public class MFEvents {
                 }
             }
         }
+
+        Set<Item> uncommonDiscs = Set.of(Items.MUSIC_DISC_13, Items.MUSIC_DISC_CAT, Items.MUSIC_DISC_BLOCKS, Items.MUSIC_DISC_CHIRP, Items.MUSIC_DISC_FAR, Items.MUSIC_DISC_MALL, Items.MUSIC_DISC_MELLOHI, Items.MUSIC_DISC_STAL, Items.MUSIC_DISC_STRAD, Items.MUSIC_DISC_WARD, Items.MUSIC_DISC_11, Items.MUSIC_DISC_WAIT);
+        for (Item disc : uncommonDiscs) {
+            event.modify(disc, builder -> builder.set(DataComponents.RARITY, Rarity.UNCOMMON));
+        }
     }
 
     @SubscribeEvent
     public static void buildCreativeTab(BuildCreativeModeTabContentsEvent event) {
+        HolderLookup.Provider provider = event.getParameters().holders();
+
         autoInsert(event, MatchaFlavoured.MODID, () ->
                 tab(event, add(CreativeModeTabs.BUILDING_BLOCKS, () -> {
                             insertAfter(event, Items.EMERALD_BLOCK, OBOL_BLOCK.get().asItem());
@@ -194,12 +205,24 @@ public class MFEvents {
                             insertAfter(event, Items.TORCHFLOWER, CYAN_ROSE.get().asItem());
                         }),
 
+                        add(CreativeModeTabs.COLORED_BLOCKS, () -> {
+                            for (Block sack : SackBlock.LIST.get()) {
+                                insertBefore(event, Items.SHULKER_BOX, sack.asItem());
+                            }
+                        }),
+
                         add(CreativeModeTabs.FUNCTIONAL_BLOCKS, () -> {
                             insertAfter(event, Items.SOUL_TORCH, PHOSPHOR_TORCH.get().asItem());
                             insertAfter(event, Items.CAMPFIRE, BEACON_KINDLING.get().asItem());
                             insertBefore(event, Items.LIGHTNING_ROD, CLAY_FETISH_LAMENT.get().asItem(), CLAY_FETISH_REJOICE.get().asItem());
-                            insertBefore(event, Items.SHULKER_BOX, SACK.get().asItem());
+                            for (Block sack : SackBlock.LIST.get()) {
+                                insertBefore(event, Items.SHULKER_BOX, sack.asItem());
+                            }
                             insertBefore(event, Items.BEACON, WARDING_STONE.get().asItem());
+                        }),
+
+                        add(CreativeModeTabs.REDSTONE_BLOCKS, () -> {
+                            insertAfter(event, Items.TARGET, COPPER_EYE.get().asItem());
                         }),
 
                         add(CreativeModeTabs.TOOLS_AND_UTILITIES, () -> {
@@ -270,10 +293,13 @@ public class MFEvents {
                             insertBefore(event, Items.DRAGON_BREATH, BENZENE.get());
                             insertAfter(event, Items.GUNPOWDER, ESTUS_DUST.get(), STABILIZED_ESTUS.get());
                             insertAfter(event, Items.HEART_OF_THE_SEA, DIVINE_FRAGMENT.get(), DIVINE_FAVOR.get(), NAZAR.get());
+                            insertAfter(event, Items.OMINOUS_TRIAL_KEY, BASE_BOOK(provider), ARACHNAE(provider), YAMM(provider), GOD_KING(provider), TALOS(provider), DAEDALUS(provider), ICARUS(provider), YAMA(provider), DEMETER(provider), PARIS(provider), MIDAS(provider), ARES(provider), GLAUCUS(provider), LU_BAN(provider), APOLLO(provider), ARTEMIS(provider), EROS(provider), CRONUS(provider), PROMETHEUS(provider), AEOLUS(provider), MAN(provider));
                         })
                 )
         );
     }
+
+
 
     @SubscribeEvent
     public static void onPlayerDeath(LivingDeathEvent event) {
@@ -400,6 +426,40 @@ public class MFEvents {
     }
 
     @SubscribeEvent
+    public static void onAnvilUpdate(AnvilUpdateEvent event) {
+        ItemStack left = event.getLeft();
+        ItemStack right = event.getRight();
+
+        if (right.is(MFItems.HELL_BOUND_BOOK.get()) && HellBoundBookItem.isBlessing(right)) {
+            ItemEnchantments stored = right.get(DataComponents.STORED_ENCHANTMENTS);
+
+            if (stored == null || stored.isEmpty()) return;
+
+            ItemStack output = left.copy();
+            ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(output.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY));
+
+            for (Object2IntMap.Entry<Holder<Enchantment>> entry : stored.entrySet()) {
+                Holder<Enchantment> holder = entry.getKey();
+                if (holder.value().canEnchant(output)) {
+                    mutable.set(holder, Math.max(entry.getIntValue(), mutable.getLevel(holder)));
+                    output.set(DataComponents.ENCHANTMENTS, mutable.toImmutable());
+
+                    String name = event.getName();
+                    long cost = 1;
+
+                    if (name != null && !name.isEmpty() && !name.equals(left.getHoverName().getString())) {
+                        cost++;
+                    }
+
+                    event.setOutput(output);
+                    event.setCost(cost);
+                    event.setMaterialCost(1);
+                }
+            }
+        }
+    }
+
+    @SubscribeEvent
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
         Player player = event.getEntity();
         Entity target = event.getTarget();
@@ -419,7 +479,6 @@ public class MFEvents {
         Level level = entity.level();
 
         if (level.isClientSide()) return;
-
         if (level.getDifficulty() == Difficulty.PEACEFUL) return;
 
         if (entity instanceof LivingEntity living && AttrUtil.has(living, wp)) {
@@ -429,10 +488,7 @@ public class MFEvents {
                 double range = 2 * power;
                 wardingEffect(level, entity.blockPosition(), power, range, 2, range);
             }
-
         }
-
-
     }
 
     public static void wardingEffect(Level level, BlockPos pos, double power, double x, double y, double z) {
@@ -466,7 +522,8 @@ public class MFEvents {
         if (AttrUtil.has(player, fr)) {
             double power = MFAttributes.getCrystalHeart(player);
 
-            if (player.getAttribute(fr) == null )return;
+            if (player.getAttribute(fr) == null) return;
+            if (player.hasEffect(MobEffects.HUNGER)) return;
 
             if (power > 0 && player.tickCount % 30 == 0) {
                 if (player.getHealth() < player.getMaxHealth()) {
@@ -501,8 +558,53 @@ public class MFEvents {
         }
     }
 
+    @SubscribeEvent
+    public static void onWanderingTraderSpawn(FinalizeSpawnEvent event) {
+        Mob mob = event.getEntity();
+        List<Item> items = BuiltInRegistries.ITEM.entrySet().stream().map(Map.Entry::getValue).toList();
+        if (mob.level().isClientSide()) return;
+
+        Item current = MatchaFlavouredConfig.Common.ENABLE_OBOL.get() ? OBOL.get() : Items.EMERALD;
+
+        if (mob instanceof WanderingTrader trader) {
+            MerchantOffers offers = trader.getOffers();
+            offers.addFirst(new MerchantOffer(new ItemCost(current, 2), RegUtil.stack(APPLICATION.get()), 4, 1, 0));
+
+            List<Item> discs = items.stream().filter(item -> RegUtil.stack(item).is(Tags.Items.MUSIC_DISCS)).collect(Collectors.toCollection(ArrayList::new));
+            Collections.shuffle(discs);
+
+            for (Item disc : discs.subList(0, Math.min(6, discs.size()))) {
+                switch (RegUtil.stack(disc).getRarity()) {
+                    case COMMON -> offers.add(new MerchantOffer(new ItemCost(disc, 1), RegUtil.stack(current, 6), 16, 1, 0));
+                    case UNCOMMON -> offers.add(new MerchantOffer(new ItemCost(disc, 1), RegUtil.stack(current, 8), 16, 1, 0));
+                    case RARE -> offers.add(new MerchantOffer(new ItemCost(disc, 1), RegUtil.stack(current, 12), 16, 1, 0));
+                    default -> offers.add(new MerchantOffer(new ItemCost(disc, 1), RegUtil.stack(current, 16), 16, 1, 0));
+                }
+            }
+        }
+
+    }
+
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onVillagerTrades(VillagerTradesEvent event) {
+        List<Item> items = BuiltInRegistries.ITEM.entrySet().stream().map(Map.Entry::getValue).toList();
+
+        for (Item fish : items.stream().filter(item -> RegUtil.stack(item).is(MFItemTags.ONE_STAR_FISHES)).toList()) {
+            EventUtil.addTrades(event, VillagerProfession.FISHERMAN, 1, trade(RegUtil.stack(fish, 12), RegUtil.stack(Items.EMERALD, 1), 32, 1, 0));
+        }
+
+        for (Item fish : items.stream().filter(item -> RegUtil.stack(item).is(MFItemTags.TWO_STARS_FISHES)).toList()) {
+            EventUtil.addTrades(event, VillagerProfession.FISHERMAN, 2, trade(RegUtil.stack(fish, 8), RegUtil.stack(Items.EMERALD, 1), 32, 1, 0));
+        }
+
+        for (Item fish : items.stream().filter(item -> RegUtil.stack(item).is(MFItemTags.THREE_STARS_FISHES)).toList()) {
+            EventUtil.addTrades(event, VillagerProfession.FISHERMAN, 3, trade(RegUtil.stack(fish, 4), RegUtil.stack(Items.EMERALD, 1), 32, 1, 0));
+        }
+
+        for (Item fish : items.stream().filter(item -> RegUtil.stack(item).is(MFItemTags.FOUR_STARS_FISHES)).toList()) {
+            EventUtil.addTrades(event, VillagerProfession.FISHERMAN, 4, trade(RegUtil.stack(fish, 1), RegUtil.stack(Items.EMERALD, 1), 32, 1, 0));
+        }
+
         EventUtil.addTrades(event, VillagerProfession.BUTCHER, 3,
                 trade(12, RegUtil.stack(GNOCCHI_RECIPE.get()), 4, 1),
                 trade(12, RegUtil.stack(SWEET_BERRY_TOAST_RECIPE.get()), 4, 1)
@@ -513,28 +615,21 @@ public class MFEvents {
                 trade(12, RegUtil.stack(CHORUS_MOCHI_RECIPE.get()), 4, 1)
         );
 
-
         Int2ObjectMap<List<VillagerTrades.ItemListing>> trades = event.getTrades();
 
-        for (int level = 0; level <= 5; level++) {
-            List<VillagerTrades.ItemListing> list = trades.get(level);
-            if (list == null) continue;
+        if (MatchaFlavouredConfig.Common.ENABLE_OBOL.get()) {
+            for (int level = 0; level <= 5; level++) {
+                List<VillagerTrades.ItemListing> list = trades.get(level);
+                if (list == null) continue;
 
-            list.replaceAll(MFEvents::emeraldToObol);
+                list.replaceAll(MFEvents::emeraldToObol);
+            }
         }
     }
+
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onWandererTrades(WandererTradesEvent event) {
-        EventUtil.addTrades(event, false,
-                trade(4, RegUtil.stack(APPLICATION.get()), 16, 1),
-                trade(5, RegUtil.stack(APPLICATION.get()), 16, 1),
-                trade(6, RegUtil.stack(APPLICATION.get()), 16, 1),
-                trade(7, RegUtil.stack(APPLICATION.get()), 16, 1),
-                trade(4, RegUtil.stack(APPLICATION.get()), 16, 1),
-                trade(5, RegUtil.stack(APPLICATION.get()), 16, 1),
-                trade(6, RegUtil.stack(APPLICATION.get()), 16, 1),
-                trade(7, RegUtil.stack(APPLICATION.get()), 16, 1)
-        );
+        List<Item> items = BuiltInRegistries.ITEM.entrySet().stream().map(Map.Entry::getValue).toList();
 
         EventUtil.addTrades(event, true,
                 trade(16, RegUtil.stack(GNOCCHI_RECIPE.get()), 1, 1),
@@ -543,8 +638,11 @@ public class MFEvents {
                 trade(16, RegUtil.stack(CHORUS_MOCHI_RECIPE.get()), 1, 1)
         );
 
-        event.getGenericTrades().replaceAll(MFEvents::emeraldToObol);
-        event.getRareTrades().replaceAll(MFEvents::emeraldToObol);
+        if (MatchaFlavouredConfig.Common.ENABLE_OBOL.get()) {
+            event.getGenericTrades().replaceAll(MFEvents::emeraldToObol);
+            event.getRareTrades().replaceAll(MFEvents::emeraldToObol);
+        }
+
     }
 
     private static VillagerTrades.ItemListing emeraldToObol(VillagerTrades.ItemListing list) {

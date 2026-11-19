@@ -1,0 +1,44 @@
+{
+  "parent": "minecraft:story/root",
+  "criteria": {
+    "get_primary_material": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "minecraft:campfire"
+              }
+            }
+          },
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": "#c:tools/igniter"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.matchaflavoured.story.light_campfire.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:campfire"
+    },
+    "title": {
+      "translate": "advancements.matchaflavoured.story.light_campfire.title"
+    },
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "get_primary_material"
+    ]
+  ]
+}

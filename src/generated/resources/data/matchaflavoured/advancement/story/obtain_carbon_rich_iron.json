@@ -1,0 +1,46 @@
+{
+  "parent": "minecraft:story/smelt_iron",
+  "criteria": {
+    "carbon_rich_iron": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "minecraft:attribute_modifiers": {
+                "modifiers": []
+              },
+              "minecraft:enchantments": {
+                "levels": {}
+              },
+              "minecraft:lore": [],
+              "minecraft:max_stack_size": 64,
+              "minecraft:rarity": "common",
+              "minecraft:repair_cost": 0
+            },
+            "items": "matchaflavoured:carbon_rich_iron"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.matchaflavoured.story.obtain_carbon_rich_iron.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "matchaflavoured:carbon_rich_iron"
+    },
+    "title": {
+      "translate": "advancements.matchaflavoured.story.obtain_carbon_rich_iron.title"
+    }
+  },
+  "requirements": [
+    [
+      "carbon_rich_iron"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

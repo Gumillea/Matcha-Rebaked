@@ -1,0 +1,51 @@
+{
+	"name": "matchaflavoured:abbey/default/puzzle_rooms",
+	"fallback": "minecraft:empty",
+	"elements": [
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"location": "matchaflavoured:abbey/default/rooms/hallway_pitfall",
+				"processors": "matchaflavoured:abbey_dungeon"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"location": "matchaflavoured:abbey/default/rooms/lantern_drop",
+				"processors": "matchaflavoured:abbey_dungeon"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"location": "matchaflavoured:abbey/default/rooms/decision_puzzle",
+				"processors": "matchaflavoured:abbey_dungeon"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"location": "matchaflavoured:abbey/default/rooms/bath",
+				"processors": "matchaflavoured:abbey_dungeon"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"location": "matchaflavoured:abbey/default/rooms/jump_puzzle",
+				"processors": "matchaflavoured:abbey_dungeon"
+			}
+		}
+	]
+}

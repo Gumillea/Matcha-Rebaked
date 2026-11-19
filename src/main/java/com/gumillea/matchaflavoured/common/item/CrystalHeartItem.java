@@ -12,7 +12,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
@@ -41,7 +40,7 @@ public class CrystalHeartItem extends Item {
     }
 
     @Override
-    public ItemStack finishUsingItem(ItemStack itemStack, Level level, LivingEntity entity) {
+    public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         if (entity instanceof ServerPlayer player) {
             Holder<Attribute> mh = Attributes.MAX_HEALTH;
 
@@ -53,23 +52,25 @@ public class CrystalHeartItem extends Item {
                 if (hearts + 2 <= MatchaFlavouredConfig.Common.CRYSTAL_HEART_MAXIMUM.get()) {
                     inst.removeModifier(CRYSTAL_HEART_BOOST);
                     inst.addPermanentModifier(new AttributeModifier(CRYSTAL_HEART_BOOST, hearts + 2, AttributeModifier.Operation.ADD_VALUE));
-
                     player.heal(2.0F);
+                    EntityUtil.playSound(player, SoundEvents.WARDEN_HEARTBEAT);
                 } else {
                     EffectUtil.add(player, MFEffects.EXALTATION, 3600);
                 }
 
                 EntityUtil.playSound(player, SoundEvents.AMETHYST_BLOCK_BREAK);
+
                 if (level instanceof ServerLevel server) {
                     server.sendParticles(ParticleTypes.TRIAL_SPAWNER_DETECTED_PLAYER_OMINOUS, player.getX(), player.getY() + 0.5, player.getZ(), player.level().random.nextInt(6,12), 0, 0.5, 0.25, 0.05);
                 }
-                itemStack.consume(1, player);
 
-                return itemStack;
+                stack.consume(1, player);
+
+                return stack;
             }
         }
 
-        return itemStack;
+        return stack;
     }
 
     public int getUseDuration(ItemStack p_40680_, LivingEntity p_345962_) {

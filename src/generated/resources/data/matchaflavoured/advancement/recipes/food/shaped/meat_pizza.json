@@ -4,13 +4,6 @@
       "type": "neoforge:not",
       "value": {
         "type": "neoforge:tag_empty",
-        "tag": "c:foods/cooked_meat"
-      }
-    },
-    {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
         "tag": "c:dough"
       }
     },
@@ -26,6 +19,13 @@
       "value": {
         "type": "neoforge:tag_empty",
         "tag": "c:foods/cheese"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:foods/cooked_meat"
       }
     },
     {
@@ -85,10 +85,10 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_foods/cooked_meat",
       "has_dough",
       "has_crops/tomato",
-      "has_foods/cheese"
+      "has_foods/cheese",
+      "has_foods/cooked_meat"
     ]
   ],
   "rewards": {

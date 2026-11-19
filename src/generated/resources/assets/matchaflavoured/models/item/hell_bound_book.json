@@ -1,0 +1,134 @@
+{
+  "parent": "matchaflavoured:item/hell_bound_book",
+  "overrides": [
+    {
+      "model": "matchaflavoured:item/hell_bound_book_default",
+      "predicate": {
+        "matchaflavoured:blessing": 0.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/hell_bound_book_arachnae",
+      "predicate": {
+        "matchaflavoured:blessing": 1.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/hell_bound_book_yamm",
+      "predicate": {
+        "matchaflavoured:blessing": 2.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/hell_bound_book_god_king",
+      "predicate": {
+        "matchaflavoured:blessing": 3.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/hell_bound_book_talos",
+      "predicate": {
+        "matchaflavoured:blessing": 4.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/hell_bound_book_daedalus",
+      "predicate": {
+        "matchaflavoured:blessing": 5.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/hell_bound_book_icarus",
+      "predicate": {
+        "matchaflavoured:blessing": 6.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/hell_bound_book_yama",
+      "predicate": {
+        "matchaflavoured:blessing": 7.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/hell_bound_book_demeter",
+      "predicate": {
+        "matchaflavoured:blessing": 8.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/hell_bound_book_paris",
+      "predicate": {
+        "matchaflavoured:blessing": 9.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/hell_bound_book_midas",
+      "predicate": {
+        "matchaflavoured:blessing": 10.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/hell_bound_book_ares",
+      "predicate": {
+        "matchaflavoured:blessing": 11.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/hell_bound_book_glaucus",
+      "predicate": {
+        "matchaflavoured:blessing": 12.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/hell_bound_book_lu_ban",
+      "predicate": {
+        "matchaflavoured:blessing": 13.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/hell_bound_book_apollo",
+      "predicate": {
+        "matchaflavoured:blessing": 14.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/hell_bound_book_artemis",
+      "predicate": {
+        "matchaflavoured:blessing": 15.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/hell_bound_book_eros",
+      "predicate": {
+        "matchaflavoured:blessing": 16.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/hell_bound_book_cronus",
+      "predicate": {
+        "matchaflavoured:blessing": 17.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/hell_bound_book_prometheus",
+      "predicate": {
+        "matchaflavoured:blessing": 18.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/hell_bound_book_aeolus",
+      "predicate": {
+        "matchaflavoured:blessing": 19.0
+      }
+    },
+    {
+      "model": "matchaflavoured:item/hell_bound_book_man",
+      "predicate": {
+        "matchaflavoured:blessing": 20.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "matchaflavoured:item/hell_bound_book"
+  }
+}

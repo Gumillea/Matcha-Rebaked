@@ -4,13 +4,6 @@
       "type": "neoforge:not",
       "value": {
         "type": "neoforge:tag_empty",
-        "tag": "c:foods/sweet_berry"
-      }
-    },
-    {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
         "tag": "c:flour"
       }
     },
@@ -26,6 +19,13 @@
       "value": {
         "type": "neoforge:tag_empty",
         "tag": "c:drinks/milk"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:foods/sweet_berry"
       }
     },
     {
@@ -96,10 +96,10 @@
     [
       "has_the_recipe",
       "has_sugar",
-      "has_foods/sweet_berry",
       "has_flour",
       "has_eggs",
-      "has_drinks/milk"
+      "has_drinks/milk",
+      "has_foods/sweet_berry"
     ]
   ],
   "rewards": {

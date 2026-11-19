@@ -2,10 +2,13 @@ package com.gumillea.matchaflavoured.core.data.providers.server;
 
 import com.gumillea.inlandport.core.data.providers.server.IPLootTableProvider;
 import com.gumillea.matchaflavoured.MatchaFlavoured;
+import com.gumillea.matchaflavoured.common.block.SackBlock;
+import com.gumillea.matchaflavoured.core.reg.MFBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.BeetrootBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
 import java.util.concurrent.CompletableFuture;
@@ -28,7 +31,9 @@ public class MFLootTableProvider extends IPLootTableProvider {
         }
 
         public void addManualBlockLoots() {
-            shulkerBox(SACK.get());
+            for (Block sack : SackBlock.LIST.get()) {
+                shulkerBox(sack);
+            }
 
             ore(SILVER_ORE.get(), RAW_SILVER.get());
             ore(DEEPSLATE_SILVER_ORE.get(), RAW_SILVER.get());

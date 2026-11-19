@@ -1,9 +1,9 @@
 {
   "values": [
-    "matchaflavoured:shakudo_boots",
-    "matchaflavoured:copper_boots",
-    "matchaflavoured:steel_boots",
     "matchaflavoured:electrum_boots",
-    "matchaflavoured:hepatizon_boots"
+    "matchaflavoured:hepatizon_boots",
+    "matchaflavoured:steel_boots",
+    "matchaflavoured:copper_boots",
+    "matchaflavoured:shakudo_boots"
   ]
 }

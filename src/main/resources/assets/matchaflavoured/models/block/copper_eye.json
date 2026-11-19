@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "matchaflavoured:block/copper_eye/top",
+    "side": "matchaflavoured:block/copper_eye/side"
+  }
+}

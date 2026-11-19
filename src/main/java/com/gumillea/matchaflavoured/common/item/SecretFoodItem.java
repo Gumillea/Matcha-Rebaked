@@ -1,7 +1,7 @@
 package com.gumillea.matchaflavoured.common.item;
 
 import com.gumillea.inlandport.common.item.FoodItem;
-import net.minecraft.client.Minecraft;
+import com.gumillea.matchaflavoured.core.util.MFClientHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
@@ -33,13 +33,12 @@ public class SecretFoodItem extends MFFoodItem {
         return InteractionResultHolder.fail(stack);
     }
 
+
     @Override
+    @OnlyIn(Dist.CLIENT)
     public Component getName(ItemStack stack) {
-        if (FMLEnvironment.dist.isClient()) {
-            Player player = Minecraft.getInstance().player;
-            if (player != null && SecretRecipeItem.hasTag(player, stack.getItem())) {
-                return Component.translatable(getDescriptionId(stack));
-            }
+        if (FMLEnvironment.dist.isClient() && MFClientHelper.hasUnlockedRecipe(stack)) {
+            return Component.translatable(getDescriptionId(stack));
         }
         return Component.translatable("item.matchaflavoured.secret_food");
     }
@@ -47,11 +46,8 @@ public class SecretFoodItem extends MFFoodItem {
     @Override
     @OnlyIn(Dist.CLIENT)
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> components, TooltipFlag flag) {
-        if (FMLEnvironment.dist.isClient()) {
-            Player player = Minecraft.getInstance().player;
-            if (player != null && SecretRecipeItem.hasTag(player, stack.getItem())) {
-                super.appendHoverText(stack, context, components, flag);
-            }
+        if (FMLEnvironment.dist.isClient() && MFClientHelper.hasUnlockedRecipe(stack)) {
+            super.appendHoverText(stack, context, components, flag);
         }
     }
 

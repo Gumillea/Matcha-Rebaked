@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:story/mine_stone",
+  "criteria": {
+    "short_dry_grass": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matchaflavoured:short_dry_grass"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.matchaflavoured.story.obtain_dry_grass.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "matchaflavoured:tall_dry_grass"
+    },
+    "title": {
+      "translate": "advancements.matchaflavoured.story.obtain_dry_grass.title"
+    }
+  },
+  "requirements": [
+    [
+      "short_dry_grass"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

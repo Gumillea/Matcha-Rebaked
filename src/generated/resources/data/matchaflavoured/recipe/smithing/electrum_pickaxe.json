@@ -21,6 +21,13 @@
     "item": "matchaflavoured:electrum_alloy"
   },
   "result": {
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:fortune": 3
+        }
+      }
+    },
     "count": 1,
     "id": "matchaflavoured:electrum_pickaxe"
   },

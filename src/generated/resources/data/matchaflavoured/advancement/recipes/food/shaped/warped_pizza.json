@@ -1,10 +1,6 @@
 {
   "neoforge:conditions": [
     {
-      "type": "inland_port:not_disabled",
-      "item": "matchaflavoured:braised_warped_fungus"
-    },
-    {
       "type": "neoforge:not",
       "value": {
         "type": "neoforge:tag_empty",
@@ -24,6 +20,10 @@
         "type": "neoforge:tag_empty",
         "tag": "c:foods/cheese"
       }
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:braised_warped_fungus"
     },
     {
       "type": "inland_port:not_disabled",

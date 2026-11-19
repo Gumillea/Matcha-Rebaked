@@ -1,9 +1,16 @@
 {
   "values": [
-    "matchaflavoured:electrum_hoe",
-    "matchaflavoured:shakudo_hoe",
     "matchaflavoured:hepatizon_hoe",
+    "matchaflavoured:shakudo_mattock",
+    "matchaflavoured:steel_mattock",
+    "matchaflavoured:electrum_hoe",
+    "matchaflavoured:hepatizon_mattock",
+    "matchaflavoured:electrum_mattock",
+    "matchaflavoured:copper_mattock",
     "matchaflavoured:steel_hoe",
+    "matchaflavoured:iron_mattock",
+    "matchaflavoured:shakudo_hoe",
+    "matchaflavoured:diamond_mattock",
     "#c:mottocks"
   ]
 }

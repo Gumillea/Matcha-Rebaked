@@ -1,12 +1,10 @@
 package com.gumillea.matchaflavoured.core.util;
 
-import com.gumillea.inlandport.core.util.helpers.AutoDataGeneHelper;
-import com.gumillea.inlandport.core.util.utils.RegUtil;
 import com.gumillea.matchaflavoured.MatchaFlavoured;
 import com.gumillea.matchaflavoured.MatchaFlavouredConfig;
 import com.gumillea.matchaflavoured.common.client.WardingShieldRender;
 import com.gumillea.matchaflavoured.common.item.MFFoodItem;
-import com.gumillea.matchaflavoured.common.item.WardingShieldItem;
+import com.gumillea.matchaflavoured.core.data.tags.MFItemTags;
 import com.gumillea.matchaflavoured.core.reg.MFEffects;
 import com.gumillea.matchaflavoured.core.reg.MFItems;
 import net.minecraft.ChatFormatting;
@@ -14,20 +12,16 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffectUtil;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.TooltipFlag;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
@@ -35,8 +29,6 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
-import snownee.jade.impl.Tooltip;
-import snownee.jade.impl.config.WailaConfig;
 
 import java.util.List;
 import java.util.Map;
@@ -71,8 +63,16 @@ public class MFClientEvents {
     public static void onEffectItemTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
         List<Component> tooltip = event.getToolTip();
+
         if (!(stack.getItem() instanceof MFFoodItem) && stack.getComponents().has(DataComponents.FOOD) && MatchaFlavouredConfig.Startup.DEFINE_HUNGER_SYSTEM.get() == 0) {
             appendHoverText(stack, tooltip);
+        }
+
+        if (stack.is(ItemTags.FISHES)) {
+            if (stack.is(MFItemTags.ONE_STAR_FISHES)) tooltip.add(Component.literal("⭐").withStyle(ChatFormatting.GRAY));
+            if (stack.is(MFItemTags.TWO_STARS_FISHES)) tooltip.add(Component.literal("⭐⭐").withStyle(ChatFormatting.GREEN));
+            if (stack.is(MFItemTags.THREE_STARS_FISHES)) tooltip.add(Component.literal("⭐⭐⭐").withStyle(ChatFormatting.AQUA));
+            if (stack.is(MFItemTags.FOUR_STARS_FISHES)) tooltip.add(Component.literal("⭐⭐⭐⭐").withStyle(ChatFormatting.LIGHT_PURPLE));
         }
     }
 
@@ -237,4 +237,5 @@ public class MFClientEvents {
         }
 
     }
+
 }

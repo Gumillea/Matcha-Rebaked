@@ -1,0 +1,8 @@
+{
+  "comparator_output": 0,
+  "description": {
+    "translate": "jukebox_song.matchaflavoured.crete"
+  },
+  "length_in_seconds": 82.0,
+  "sound_event": "matchaflavoured:record.crete"
+}

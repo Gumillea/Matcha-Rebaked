@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:benzene"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:stabilized_estus"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:hell_bound_book"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": {
+      "item": "matchaflavoured:benzene"
+    },
+    "e": {
+      "item": "minecraft:enchanted_book"
+    },
+    "s": {
+      "item": "matchaflavoured:stabilized_estus"
+    }
+  },
+  "pattern": [
+    " b ",
+    " s ",
+    " e "
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "minecraft:binding_curse": 1
+        }
+      }
+    },
+    "count": 1,
+    "id": "matchaflavoured:hell_bound_book"
+  }
+}

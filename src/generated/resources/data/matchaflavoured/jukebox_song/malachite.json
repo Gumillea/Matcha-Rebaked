@@ -1,0 +1,8 @@
+{
+  "comparator_output": 0,
+  "description": {
+    "translate": "jukebox_song.matchaflavoured.malachite"
+  },
+  "length_in_seconds": 91.0,
+  "sound_event": "matchaflavoured:record.malachite"
+}

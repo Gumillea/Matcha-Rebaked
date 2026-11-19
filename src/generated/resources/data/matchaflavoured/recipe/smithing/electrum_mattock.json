@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:generic_upgrade_smithing_template"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:electrum_alloy"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:diamond_mattock"
+    },
+    {
+      "type": "inland_port:not_disabled",
+      "item": "matchaflavoured:electrum_mattock"
+    }
+  ],
+  "type": "minecraft:smithing_transform",
+  "addition": [
+    {
+      "item": "matchaflavoured:diamond_mattock"
+    },
+    {
+      "item": "minecraft:diamond_hoe"
+    }
+  ],
+  "base": {
+    "item": "matchaflavoured:electrum_alloy"
+  },
+  "result": {
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:fortune": 2
+        }
+      }
+    },
+    "count": 1,
+    "id": "matchaflavoured:electrum_mattock"
+  },
+  "template": {
+    "item": "matchaflavoured:generic_upgrade_smithing_template"
+  }
+}

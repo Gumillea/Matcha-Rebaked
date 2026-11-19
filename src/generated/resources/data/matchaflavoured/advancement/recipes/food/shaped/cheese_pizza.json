@@ -4,13 +4,6 @@
       "type": "neoforge:not",
       "value": {
         "type": "neoforge:tag_empty",
-        "tag": "c:dough"
-      }
-    },
-    {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
         "tag": "c:foods/cheese"
       }
     },
@@ -19,6 +12,13 @@
       "value": {
         "type": "neoforge:tag_empty",
         "tag": "c:crops/tomato"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:dough"
       }
     },
     {
@@ -68,9 +68,9 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_dough",
       "has_foods/cheese",
-      "has_crops/tomato"
+      "has_crops/tomato",
+      "has_dough"
     ]
   ],
   "rewards": {
